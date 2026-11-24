@@ -62,7 +62,7 @@ def main():
                 return {"status": "not_running"}
             result = subprocess.run(
                 [codex, "app-server", "daemon", command], env=daemon_env or env, cwd=root,
-                capture_output=True, text=True, timeout=15,
+                capture_output=True, text=True, timeout=60 if command == "start" else 15,
             )
             assert result.returncode == 0, result.stderr
             return json.loads(result.stdout) if command == "version" else None

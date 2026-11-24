@@ -12,11 +12,11 @@
   });
   app = pkgs.stdenvNoCC.mkDerivation (finalAttrs: {
     pname = "chatgpt-desktop";
-    version = "26.1111.21308";
+    version = "26.1120.41243";
 
     src = pkgs.fetchurl {
       url = "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_${finalAttrs.version}_amd64.deb";
-      hash = "sha256-S0Q7xVc1ChsZO8LxuuIHyeo8n7XZT3yUpdPbqotVI1I=";
+      hash = "sha256-O6oedFpaP1n5F+kvJbnt8ShKAwa3Xx8uNgp2bfOLiyM=";
     };
 
     nativeBuildInputs = with pkgs; [dpkg autoPatchelfHook makeWrapper wrapGAppsHook3];
@@ -58,17 +58,19 @@
     # ANGLE loads OpenGL dynamically, so it is not inferred from ELF dependencies.
     runtimeDependencies = map lib.getLib [pkgs.libGL pkgs.libsecret pkgs.libnotify pkgs.vulkan-loader];
 
-    preFixup = lib.optionalString (finalAttrs.version == "26.1111.21308" && pkgs.patchelf.version == "0.19.2") ''
+    preFixup = lib.optionalString (finalAttrs.version == "26.1120.41243" && pkgs.patchelf.version == "0.19.2") ''
       repairBundledNode() {
-        local node="$out/lib/chatgpt/resources/cua_node/bin/node"
-        local interpreter rpath
-        interpreter="$(patchelf --print-interpreter "$node")"
-        rpath="$(patchelf --print-rpath "$node")"
-        # patchelf 0.19.2 corrupts this Node ELF layout. Preserve its bundled
-        # runtime and ABI, applying the discovered Nix paths with 0.15.2 only here.
-        cp usr/lib/chatgpt/resources/cua_node/bin/node "$node"
-        ${compatiblePatchelf}/bin/patchelf --set-interpreter "$interpreter" "$node"
-        ${compatiblePatchelf}/bin/patchelf --set-rpath "$rpath" "$node"
+        local relative node interpreter rpath
+        # patchelf 0.19.2 corrupts the bundled Node ELF layout. Restore the
+        # binaries and apply their discovered Nix paths with 0.15.2.
+        for relative in node cua_node/bin/node; do
+          node="$out/lib/chatgpt/resources/$relative"
+          interpreter="$(patchelf --print-interpreter "$node")"
+          rpath="$(patchelf --print-rpath "$node")"
+          cp "usr/lib/chatgpt/resources/$relative" "$node"
+          ${compatiblePatchelf}/bin/patchelf --set-interpreter "$interpreter" "$node"
+          ${compatiblePatchelf}/bin/patchelf --set-rpath "$rpath" "$node"
+        done
       }
       postFixupHooks+=(repairBundledNode)
     '';
@@ -100,6 +102,7 @@
       desktop-file-validate "$out/share/applications/chatgpt.desktop"
       test -x "$out/bin/chatgpt"
       test -s "$out/share/pixmaps/chatgpt.png"
+      "$out/lib/chatgpt/resources/node" --version
       node="$out/lib/chatgpt/resources/cua_node/bin/node"
       "$node" --version
       "$node" -e '
