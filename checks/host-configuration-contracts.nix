@@ -33,6 +33,14 @@
   guiOnDesktop =
     builtins.any (package: lib.getName package == "chatgpt-desktop")
     (ctx.homeConfig "desktop").home.packages;
+  openCodeOnAllHosts = builtins.all (host: let
+    hostHome = ctx.homeConfig host;
+    openCode = hostHome.programs.opencode;
+  in
+    openCode.enable
+    && builtins.elem openCode.package hostHome.home.packages
+    && hostHome.xdg.configFile."opencode/AGENTS.md".source == ../modules/home/opencode/instructions.md)
+  ctx.registry.host;
   wallpaperToolsOnAllHosts = builtins.all (host: let
     system = ctx.self.nixosConfigurations.${host}.config;
     pkgs = ctx.self.nixosConfigurations.${host}.pkgs;
@@ -80,6 +88,8 @@ in {
   "USB must ignore lid closure on battery, AC, and while docked.";
   assert lib.assertMsg guiOnDesktop
   "The official ChatGPT desktop app with Codex must be installed on the desktop host.";
+  assert lib.assertMsg openCodeOnAllHosts
+  "OpenCode and its global instructions must be installed on every host.";
   assert lib.assertMsg wallpaperToolsOnAllHosts
   "The wallpaper daemon must retain its shell, Matugen, SteamCMD, and setsid tools on every host.";
   assert lib.assertMsg lockRestoreOnAllHosts

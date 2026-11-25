@@ -52,11 +52,14 @@ Deployment is manual. `nix flake check` validates configured host and support ch
 | `codex-auto` | Start a local Codex session with bounded delegation and the workspace sidebar disabled |
 | `codex-auto status` | Inspect native workflow ownership and local delegation limits (offline) |
 | `agy` | Launch the official Antigravity CLI; authenticate interactively with a Google account |
+| `opencode` | Launch the OpenCode CLI with the shared agent skills |
 | `wallpaper-sync status --json` | Inspect desktop wallpaper synchronization |
 | `nixos-usb-store-status` | Inspect USB store mode and host-partition fallback diagnostics |
 | `usb-host-scratch status` | Inspect portable host-scratch state |
 | `codex-state-sync to-usb\|from-usb` | Sync active Codex sessions with the USB |
 | `modern-web-guidance` | Local web-platform guidance and on-demand legacy scans with telemetry disabled |
+
+To use ChatGPT-linked API credits with OpenCode, verify the grant in the linked OpenAI API organization's billing settings. In OpenCode, run `/connect`, choose **OpenAI → API key**, and enter a project key from that organization. Run `/models` and choose an OpenAI API model available to the project. [OpenAI API credit guide](https://developers.openai.com/api/docs/guides/chatgpt-api-credits)
 
 On the desktop, `services.ollama.syncModels = true` removes **every undeclared Ollama model**, including manually downloaded models. The declared inventory lives in `hosts/desktop/default.nix`.
 
