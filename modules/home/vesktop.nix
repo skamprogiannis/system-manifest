@@ -18,6 +18,9 @@ assert lib.assertMsg (builtins.elem hostType ["desktop" "usb" "laptop"]) "hostTy
       ClientTheme = {
         enabled = true;
       };
+      VoiceMessages = {
+        enabled = true;
+      };
     };
     enabledThemes = vesktopEnabledThemes;
     useQuickCss = true;
@@ -401,6 +404,7 @@ assert lib.assertMsg (builtins.elem hostType ["desktop" "usb" "laptop"]) "hostTy
       if [ -s "$target" ] && ${pkgs.jq}/bin/jq empty "$target" >/dev/null 2>&1; then
         ${pkgs.jq}/bin/jq \
           '.plugins = ((.plugins // {}) + {"ClientTheme": ((.plugins.ClientTheme // {}) + {"enabled": true})})
+           | .plugins.VoiceMessages = ((.plugins.VoiceMessages // {}) + {"enabled": true})
            | del(.plugins.ClientTheme.color)
            | .enabledThemes = ${vesktopEnabledThemesJson}
            | .useQuickCss = true
