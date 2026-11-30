@@ -34,11 +34,12 @@
     !(builtins.any (package: lib.getName package == "chatgpt-desktop")
       (ctx.homeConfig host).home.packages))
   ctx.registry.host;
-  bannerlordCodexRemoved = builtins.all (host: let
+  bannerlordAdaptersRemoved = builtins.all (host: let
     hostHome = ctx.homeConfig host;
   in
     !(hostHome.systemd.user.services ? bannerlord-codex)
-    && !(builtins.any (package: lib.getName package == "bannerlord-codex") hostHome.home.packages))
+    && !(hostHome.systemd.user.services ? player2-ai-influence)
+    && !(builtins.any (package: builtins.elem (lib.getName package) ["bannerlord-codex" "player2-bannerlord"]) hostHome.home.packages))
   ctx.registry.host;
   claudeOnAllHosts = builtins.all (host: let
     hostHome = ctx.homeConfig host;
@@ -112,8 +113,8 @@ in {
   "USB must ignore lid closure on battery, AC, and while docked.";
   assert lib.assertMsg guiRemovedOnAllHosts
   "The ChatGPT desktop application must not be installed.";
-  assert lib.assertMsg bannerlordCodexRemoved
-  "The experimental Bannerlord Codex adapter must not be installed.";
+  assert lib.assertMsg bannerlordAdaptersRemoved
+  "The retired Bannerlord Codex and Player2 adapters must not be installed.";
   assert lib.assertMsg claudeOnAllHosts
   "Claude Code, global instructions and the same skills as Codex must be installed on every host.";
   assert lib.assertMsg openCodeOnAllHosts

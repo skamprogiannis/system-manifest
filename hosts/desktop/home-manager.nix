@@ -18,7 +18,7 @@
   ];
 
   system_manifest.scripts.enableSetupPersistentUsb = false;
-  system_manifest.bannerlord.enable = true;
+  system_manifest.bannerlord.enable = false;
   system_manifest.bannerlord.speech.enable = false;
   system_manifest.desktopDictation.enable = true;
 

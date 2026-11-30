@@ -170,11 +170,7 @@
   desktopDmsLegacyProfileFile = pkgs.writeText "desktop-dms-profile.conf" self.nixosConfigurations.desktop.config.home-manager.users.stefan.xdg.configFile."hypr/dms/profiles/desktop.conf".text;
   laptopDmsOutputsFile = pkgs.writeText "laptop-dms-outputs.lua" self.nixosConfigurations.laptop.config.home-manager.users.stefan.xdg.configFile."hypr/dms/outputs.lua".text;
   usbDmsOutputsFile = pkgs.writeText "usb-dms-outputs.lua" self.nixosConfigurations.usb.config.home-manager.users.stefan.xdg.configFile."hypr/dms/outputs.lua".text;
-  shellcheckScripts =
-    pkgs.lib.optionals desktopBannerlordEnabled [
-      "${homePackage "desktop" "player2-bannerlord"}/bin/player2-bannerlord"
-    ]
-    ++ [
+  shellcheckScripts = [
       "${homePackage "desktop" "codex-cli-wrapped"}/codex-resources/voice/bin/codex-voice-host"
       "${homePackage "desktop" "ai-search"}/bin/ai-search"
       "${homePackage "desktop" "searxngctl"}/bin/searxngctl"

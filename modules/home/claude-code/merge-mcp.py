@@ -23,6 +23,16 @@ def merge(seed_path, target_path):
     if not isinstance(servers, dict):
         raise ValueError(f"{target_path}: mcpServers must be a JSON object")
 
+    # Retire the previously seeded documentation-only endpoint from user scope.
+    # Preserve a custom server using the same name but a different endpoint.
+    retired = servers.get("openaiDeveloperDocs")
+    if (
+        "openaiDeveloperDocs" not in seed
+        and isinstance(retired, dict)
+        and retired.get("url") == "https://developers.openai.com/mcp"
+    ):
+        del servers["openaiDeveloperDocs"]
+
     for name, definition in seed.items():
         previous = servers.get(name)
         # Keep locally configured auth/options only for the same HTTP endpoint.

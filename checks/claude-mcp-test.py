@@ -17,7 +17,9 @@ expected = {
         else {"type": "stdio", "args": [], **server}
     )
     for name, server in codex["mcp_servers"].items()
+    if name != "openaiDeveloperDocs"
 }
+assert codex["mcp_servers"]["openaiDeveloperDocs"]["url"] == "https://developers.openai.com/mcp"
 assert original["mcpServers"] == expected
 assert stat.S_IMODE(target.stat().st_mode) == 0o600
 
@@ -28,6 +30,7 @@ state = {
     "projects": {"/example": {"hasTrustDialogAccepted": True}},
     "mcpServers": {
         "custom": {"type": "stdio", "command": "custom"},
+        "openaiDeveloperDocs": {"type": "http", "url": "https://developers.openai.com/mcp"},
         "linear": {
             **expected["linear"],
             "headers": {"Authorization": "example-local-header"},
@@ -57,12 +60,20 @@ merged = json.loads(target.read_text())
 assert merged["oauthAccount"] == state["oauthAccount"]
 assert merged["projects"] == state["projects"]
 assert merged["mcpServers"]["custom"] == state["mcpServers"]["custom"]
+assert "openaiDeveloperDocs" not in merged["mcpServers"]
 assert merged["mcpServers"]["linear"] == state["mcpServers"]["linear"]
 for name in expected.keys() - {"linear"}:
     assert merged["mcpServers"][name] == expected[name]
 once = target.read_bytes()
 assert run().returncode == 0
 assert target.read_bytes() == once
+
+merged["mcpServers"]["openaiDeveloperDocs"] = {
+    "type": "http", "url": "https://custom.example.invalid/mcp"
+}
+target.write_text(json.dumps(merged))
+assert run().returncode == 0
+assert json.loads(target.read_text())["mcpServers"]["openaiDeveloperDocs"] == merged["mcpServers"]["openaiDeveloperDocs"]
 
 target.write_text("{invalid")
 assert run().returncode != 0

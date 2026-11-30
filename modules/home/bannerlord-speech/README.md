@@ -26,8 +26,7 @@ Kokoro supplies fourteen English voices: the original eight British voices plus
 American Fenrir, Michael, Onyx, Puck, Heart and Bella. The game companion owns
 character casting and explicit voice overrides.
 Explicit cast overrides take priority; the voice prefix selects the matching
-English phonemizer, with both phonemizers sharing one resident model. Existing Player2
-voice assignments and AI memories are unchanged. Synthesis is deferred so text
+English phonemizer, with both phonemizers sharing one resident model. Synthesis is deferred so text
 does not wait for audio. The game companion owns NPC playback and cancels it when
 the player advances or closes a conversation. Ambient NPC conversations and
 image generation are separate systems. Late speech is discarded after conversation closure.

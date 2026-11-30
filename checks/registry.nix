@@ -69,7 +69,7 @@
         units = [];
       };
       codex = {
-        prefixes = ["modules/home/codex/" "modules/home/claude-code/" "modules/home/antigravity/" "modules/home/bannerlord/" "modules/home/player2-ai-influence/"];
+        prefixes = ["modules/home/codex/" "modules/home/claude-code/" "modules/home/antigravity/" "modules/home/bannerlord/"];
         checkPrefixes = ["codex-" "claude-" "fixtures/codex-"];
         support = ["codex" "scripts"];
         units = [];

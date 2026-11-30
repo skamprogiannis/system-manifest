@@ -6,8 +6,9 @@ hosts. Start with `claude` and authenticate using your Claude account.
 - Global instructions: `~/.claude/CLAUDE.md`.
 - Skills: `~/.claude/skills` links the same declarative skill packages used by
   Codex. Invoke a skill with `/skill-name` or let Claude discover it.
-- MCP: Context7, Etsy, Linear and OpenAI Developer Docs use the shared Codex
-  catalog, with explicit Claude stdio/HTTP transports. Run `/mcp` to connect or
+- MCP: Context7, Etsy and Linear use the shared Codex catalog, with explicit
+  Claude stdio/HTTP transports. OpenAI Developer Docs is enabled only in Codex
+  by default; add it manually to a project if working with OpenAI APIs. Run `/mcp` to connect or
   authenticate each service. Context7 uses the same local API-key helper.
   Other local Codex-only servers and credentials are not copied.
 

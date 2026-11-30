@@ -10,7 +10,7 @@
       if server ? url
       then server // {type = "http";}
       else {type = "stdio"; args = [];} // server)
-    agentMcpServers;
+    (removeAttrs agentMcpServers ["openaiDeveloperDocs"]);
   });
   skillHomeFiles = builtins.listToAttrs (map (skill: {
     name = ".claude/skills/${skill.name}";
