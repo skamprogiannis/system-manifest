@@ -30,9 +30,33 @@
     home.xdg.desktopEntries ? open-webui
     && home.xdg.desktopEntries.open-webui.exec == "ai-search launch"
     && !home.xdg.desktopEntries.open-webui.terminal;
-  guiOnDesktop =
-    builtins.any (package: lib.getName package == "chatgpt-desktop")
-    (ctx.homeConfig "desktop").home.packages;
+  guiRemovedOnAllHosts = builtins.all (host:
+    !(builtins.any (package: lib.getName package == "chatgpt-desktop")
+      (ctx.homeConfig host).home.packages))
+  ctx.registry.host;
+  bannerlordCodexRemoved = builtins.all (host: let
+    hostHome = ctx.homeConfig host;
+  in
+    !(hostHome.systemd.user.services ? bannerlord-codex)
+    && !(builtins.any (package: lib.getName package == "bannerlord-codex") hostHome.home.packages))
+  ctx.registry.host;
+  claudeOnAllHosts = builtins.all (host: let
+    hostHome = ctx.homeConfig host;
+    files = hostHome.home.file;
+    sharedSkills = builtins.filter (name: lib.hasPrefix ".agents/skills/" name) (builtins.attrNames files);
+    claudeSkills = builtins.filter (name: lib.hasPrefix ".claude/skills/" name) (builtins.attrNames files);
+  in
+    builtins.any (package: lib.getName package == "claude-code") hostHome.home.packages
+    && toString files.".claude/CLAUDE.md".source == toString ../modules/home/claude-code/instructions.md
+    && sharedSkills != []
+    && builtins.length sharedSkills == builtins.length claudeSkills
+    && builtins.all (name: let
+      claudeName = ".claude/skills/" + lib.removePrefix ".agents/skills/" name;
+    in
+      builtins.hasAttr claudeName files
+      && toString files.${name}.source == toString files.${claudeName}.source)
+    sharedSkills)
+  ctx.registry.host;
   openCodeOnAllHosts = builtins.all (host: let
     hostHome = ctx.homeConfig host;
     openCode = hostHome.programs.opencode;
@@ -86,8 +110,12 @@ in {
   "USB and laptop hosts must provide DMS battery telemetry.";
   assert lib.assertMsg usbLidIgnored
   "USB must ignore lid closure on battery, AC, and while docked.";
-  assert lib.assertMsg guiOnDesktop
-  "The official ChatGPT desktop app with Codex must be installed on the desktop host.";
+  assert lib.assertMsg guiRemovedOnAllHosts
+  "The ChatGPT desktop application must not be installed.";
+  assert lib.assertMsg bannerlordCodexRemoved
+  "The experimental Bannerlord Codex adapter must not be installed.";
+  assert lib.assertMsg claudeOnAllHosts
+  "Claude Code, global instructions and the same skills as Codex must be installed on every host.";
   assert lib.assertMsg openCodeOnAllHosts
   "OpenCode and its global instructions must be installed on every host.";
   assert lib.assertMsg wallpaperToolsOnAllHosts

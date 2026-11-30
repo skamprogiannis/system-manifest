@@ -1,0 +1,21 @@
+{ctx}: let
+  inherit (ctx) pkgs;
+  home = ctx.homeConfig "desktop";
+  claude = ctx.homePackage "desktop" "claude-code";
+in {
+  claude-code = pkgs.runCommand "claude-code-check" {
+    nativeBuildInputs = [pkgs.python3];
+  } ''
+    set -euo pipefail
+    export HOME="$PWD/home"
+    mkdir -p "$HOME/.codex"
+    run() { "$@"; }
+
+    # Exercise the actual activation scripts in an isolated home.
+    ${home.home.activation.ensureWritableCodexConfig.data}
+    ${home.home.activation.ensureClaudeMcpConfig.data}
+    python3 ${./claude-mcp-test.py} "$HOME" ${../modules/home/claude-code/merge-mcp.py}
+    ${claude}/bin/claude --version
+    touch "$out"
+  '';
+}

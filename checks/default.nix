@@ -23,8 +23,8 @@
     ./neovim.nix
     ./wallpaper-runtime.nix
     ./codex-skills.nix
+    ./claude-code.nix
     ./codex-auto.nix
-    ./bannerlord-codex.nix
     ./bannerlord-speech-unit.nix
     ./bannerlord-speech.nix
     ./script-smoke.nix

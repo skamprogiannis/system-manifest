@@ -1,0 +1,41 @@
+# Claude Code workflow
+
+Claude Code is installed from pinned Nixpkgs on the desktop, laptop and USB
+hosts. Start with `claude` and authenticate using your Claude account.
+
+- Global instructions: `~/.claude/CLAUDE.md`.
+- Skills: `~/.claude/skills` links the same declarative skill packages used by
+  Codex. Invoke a skill with `/skill-name` or let Claude discover it.
+- MCP: Context7, Etsy, Linear and OpenAI Developer Docs use the shared Codex
+  catalog, with explicit Claude stdio/HTTP transports. Run `/mcp` to connect or
+  authenticate each service. Context7 uses the same local API-key helper.
+  Other local Codex-only servers and credentials are not copied.
+
+Home Manager merges the managed server definitions into writable
+`~/.claude.json` on activation. Account/project state, unrelated servers and
+local HTTP options for an unchanged endpoint are preserved. Invalid JSON or a
+symlink is left untouched; resolve it before retrying activation. Close active
+Claude sessions before rebuilding. No Claude OAuth tokens enter the Nix store.
+
+## Delegation
+
+Prefer native subagents for bounded exploration, implementation and independent
+reviews. Use isolated worktrees for concurrent writers, and validate their
+combined result in the main session. The global instructions bound delegation
+as a policy; they do not enforce a hard spawn counter like `codex-auto`.
+
+Use `/agents` for custom roles, `/model` for the main model, and native model
+and effort choices for agent assignments. Agent teams are experimental, use more
+of the subscription allowance and remain disabled by default. To opt in for a
+specific session:
+
+```bash
+CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1 claude
+```
+
+See [subagents](https://code.claude.com/docs/en/sub-agents),
+[agent teams](https://code.claude.com/docs/en/agent-teams) and
+[MCP configuration](https://code.claude.com/docs/en/mcp).
+
+The ChatGPT desktop GUI is no longer installed. Codex CLI, its native
+delegation workflow and existing local user data are unchanged.

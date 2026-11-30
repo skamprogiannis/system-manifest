@@ -14,8 +14,8 @@
     "neovim-lsp-health"
     "wallpaper-runtime"
     "codex-skills"
+    "claude-code"
     "codex-auto"
-    "bannerlord-codex"
     "bannerlord-speech"
     "bannerlord-speech-unit"
     "desktop-installed-environment"
@@ -36,7 +36,7 @@
     supportGroups = {
       desktop = ["hyprland-keybinds" "desktop-glass" "spotify-runtime" "desktop-runtime-config" "wallpaper-runtime"];
       neovim = ["neovim-langmap" "neovim-lsp-health"];
-      codex = ["codex-skills" "codex-auto" "bannerlord-codex"];
+      codex = ["codex-skills" "claude-code" "codex-auto"];
       scripts = ["script-smoke" "shellcheck"];
       registry = ["ci-registry"];
     };
@@ -69,8 +69,8 @@
         units = [];
       };
       codex = {
-        prefixes = ["modules/home/codex/" "modules/home/antigravity/" "modules/home/bannerlord-codex/" "modules/home/bannerlord/" "modules/home/player2-ai-influence/"];
-        checkPrefixes = ["codex-" "bannerlord-codex" "fixtures/codex-"];
+        prefixes = ["modules/home/codex/" "modules/home/claude-code/" "modules/home/antigravity/" "modules/home/bannerlord/" "modules/home/player2-ai-influence/"];
+        checkPrefixes = ["codex-" "claude-" "fixtures/codex-"];
         support = ["codex" "scripts"];
         units = [];
       };

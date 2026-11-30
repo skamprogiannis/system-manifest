@@ -12,7 +12,6 @@
   ];
 
   home.packages = with pkgs; [
-    (pkgs.callPackage ../../modules/home/codex/desktop-package.nix {})
     libreoffice-qt
     omnisharp-roslyn
     codeql

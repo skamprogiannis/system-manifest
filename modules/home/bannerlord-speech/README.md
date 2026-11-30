@@ -8,8 +8,7 @@ that runtime. With speech disabled, the check verifies that its service and
 runtime are absent and checks the independently configured CPU-only desktop
 dictation runtime. Desktop dictation remains enabled through `Super+T`.
 
-Native English dictation and NPC speech accompany the existing Codex text
-adapter. Audio stays local. The declarative implementation is in the existing
+Native English dictation and NPC speech accompany the AI Influence dialogue integration. Audio stays local. The declarative implementation is in the existing
 system-manifest worktree, `modules/home/bannerlord-speech/`.
 
 `bannerlord-speech start|stop|status` controls the on-demand user service. Login

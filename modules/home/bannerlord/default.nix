@@ -1,7 +1,6 @@
 {lib, ...}: {
   imports = [
     ../player2-ai-influence
-    ../bannerlord-codex
     ../bannerlord-speech
   ];
 

@@ -57,7 +57,7 @@ class SelectorTests(unittest.TestCase):
         plan = ci.selection(REGISTRY, ['modules/home/codex/instructions.md'])
         self.assertEqual(plan['hosts'], ['desktop', 'usb', 'laptop'])
         self.assertIn('codex-auto', plan['support'])
-        self.assertIn('bannerlord-codex', plan['support'])
+        self.assertIn('claude-code', plan['support'])
         self.assertTrue(ci.expected_jobs(plan)['source-unit'])
 
     def test_host_specific_changes_select_owner(self):

@@ -22,6 +22,7 @@
     ./modules/home/dux-files.nix
     ./modules/home/brave.nix
     ./modules/home/codex
+    ./modules/home/claude-code
     ./modules/home/antigravity
     ./modules/home/opencode
     ./modules/home/firefox.nix

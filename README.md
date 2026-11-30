@@ -15,9 +15,9 @@ NixOS owns bootstrap tools, system services, hardware integration, and greeter a
 ## Highlights
 
 - **Desktop:** Hyprland, DMS, stable Ghostty from Nixpkgs, optional tmux for detachable terminal sessions, wallpaper-driven theming, Vesktop, Brave, and Spotify. The NVIDIA desktop uses normal compositor scheduling to avoid real-time CPU-limit termination during display changes; see [desktop maintenance](docs/system.md#nvidia-compositor-scheduling).
-- **Development:** Go 1.27.4, Python, TypeScript, Neovim/Nixvim, Codex CLI, reusable skills, and static-analysis tools on all hosts. The desktop also installs the official ChatGPT desktop app with Codex. Codex defaults to GPT-6.2 Sol. Opt-in `codex-auto` enables bounded native delegation with task-specific model/effort choices and native auto-review.
+- **Development:** Go 1.27.4, Python, TypeScript, Neovim/Nixvim, Codex CLI, Claude Code, reusable skills, and static-analysis tools on all hosts. Codex defaults to GPT-6.2 Sol. Opt-in `codex-auto` enables bounded native delegation with task-specific model/effort choices and native auto-review.
 - **Local AI:** Desktop-only Ollama models, on-demand Open WebUI (DMS launcher), and always-on local SearXNG.
-- **Gaming:** Steam, GameMode, Gamescope, and optional Bannerlord dialogue/voice integrations.
+- **Gaming:** Steam, GameMode, Gamescope, and optional Bannerlord Player2 and voice integrations.
 - **Productivity:** Dux Files (`Super+E`, folder links, and portal open/save dialogs), terminal Yazi (`y`), Transmission, local Whisper dictation (`Super+T`), Obsidian, and screenshots.
 - **Portability:** USB squashfs store, rollback generations, shared DMS appearance with portable display handling, optional encrypted host scratch, and Codex session sync.
 
@@ -53,6 +53,7 @@ Deployment is manual. `nix flake check` validates configured host and support ch
 | `codex-auto status` | Inspect native workflow ownership and local delegation limits (offline) |
 | `agy` | Launch the official Antigravity CLI; authenticate interactively with a Google account |
 | `opencode` | Launch the OpenCode CLI with the shared agent skills |
+| `claude` | Launch Claude Code with the shared Codex skills and MCP servers |
 | `wallpaper-sync status --json` | Inspect desktop wallpaper synchronization |
 | `nixos-usb-store-status` | Inspect USB store mode and host-partition fallback diagnostics |
 | `usb-host-scratch status` | Inspect portable host-scratch state |
@@ -70,8 +71,9 @@ On the desktop, `services.ollama.syncModels = true` removes **every undeclared O
 - [CI and validation](docs/ci.md): check registry, workflows, and validation expectations.
 - [Maintainer notes](docs/maintainers.md) and [agent instructions](AGENTS.md): development conventions and subsystem invariants.
 - [Visual design](DESIGN.md) and [product principles](PRODUCT.md).
+- [Claude Code workflow](modules/home/claude-code/README.md): shared skills, user MCP configuration, and native delegation.
 - [Codex workflow](modules/home/codex/WORKFLOW.md): global defaults are installed as `~/.codex/AGENTS.md`; the detailed delegation policy is loaded from `~/.codex/DELEGATION.md` when assigning agents.
-- [Bannerlord dialogue](modules/home/bannerlord-codex/README.md) and CPU-only [desktop dictation](modules/home/desktop-dictation/README.md) remain enabled. [Bannerlord speech](modules/home/bannerlord-speech/README.md) is optional and currently disabled.
+- Bannerlord Player2 integration and CPU-only [desktop dictation](modules/home/desktop-dictation/README.md) remain enabled. [Bannerlord speech](modules/home/bannerlord-speech/README.md) is optional and currently disabled.
 
 ## License
 

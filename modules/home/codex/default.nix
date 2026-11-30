@@ -1,5 +1,4 @@
 {
-  config,
   lib,
   pkgs,
   inputs,
@@ -440,6 +439,16 @@
 
     exec ${pkgs.nodejs}/bin/npx -y @upstash/context7-mcp
   '';
+  # Shared endpoints and local launch commands; clients choose their own transport format.
+  agentMcpServers = {
+    context7.command = "${context7Mcp}/bin/context7-mcp";
+    etsy.url = "https://mcp.api.etsycloud.com/mcp";
+    linear.url = "https://mcp.linear.app/mcp";
+    openaiDeveloperDocs.url = "https://developers.openai.com/mcp";
+  };
+  mcpConfigToml = lib.concatStringsSep "\n" (lib.mapAttrsToList (name: server:
+    lib.concatStringsSep "\n" (["[mcp_servers.${name}]"] ++ lib.mapAttrsToList (key: value: "${key} = ${builtins.toJSON value}") server))
+  agentMcpServers);
   codexConfigText = ''
     model = "gpt-6.2-sol"
     model_reasoning_effort = "medium"
@@ -449,9 +458,6 @@
     sandbox_mode = "workspace-write"
     cli_auth_credentials_store = "file"
     suppress_unstable_features_warning = true
-
-    [desktop]
-    projectlessWorkspaceRoot = "${config.home.homeDirectory}/documents/Codex"
 
     [realtime]
     voice = "vale"
@@ -479,17 +485,7 @@
 
     ${skillConfigToml}
 
-    [mcp_servers.context7]
-    command = "${context7Mcp}/bin/context7-mcp"
-
-    [mcp_servers.etsy]
-    url = "https://mcp.api.etsycloud.com/mcp"
-
-    [mcp_servers.linear]
-    url = "https://mcp.linear.app/mcp"
-
-    [mcp_servers.openaiDeveloperDocs]
-    url = "https://developers.openai.com/mcp"
+    ${mcpConfigToml}
   '';
   codexConfigSeed = pkgs.writeText "codex-config.toml" codexConfigText;
   codexConfigMerger = pkgs.writeTextFile {
@@ -508,6 +504,7 @@ in {
     codexCliPackage = codexCli;
     pinchtabConfigSeed = pinchtabConfigSeed;
     agentSkills = sanitizedDeclarativeSkills;
+    inherit agentMcpServers;
     context7McpPackage = context7Mcp;
   };
 

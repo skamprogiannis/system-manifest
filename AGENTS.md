@@ -9,7 +9,7 @@ This file contains the default repository-wide rules. Read the relevant referenc
 - Use atomic **Conventional Commits** (`type(scope): summary`). Squash local fix-on-fix iterations before pushing. Commit before deploying so generation revisions remain traceable.
 - Keep system Git in `hosts/common/default.nix` so flakes work. Prefer Home Manager for non-bootstrap applications and put larger modules under `modules/`.
 - Keep comments about behavior and intent; remove dead/commented-out code. Update the README for durable user-facing changes, and keep implementation detail in the relevant guide.
-- Home Manager installs the global instructions for [Codex](modules/home/codex/instructions.md) at `~/.codex/AGENTS.md`, [Antigravity](modules/home/antigravity/instructions.md) at `~/.gemini/config/AGENTS.md`, and [OpenCode](modules/home/opencode/instructions.md) at `~/.config/opencode/AGENTS.md`. This file guides work in this repository.
+- Home Manager installs the global instructions for [Codex](modules/home/codex/instructions.md) at `~/.codex/AGENTS.md`, [Antigravity](modules/home/antigravity/instructions.md) at `~/.gemini/config/AGENTS.md`, [OpenCode](modules/home/opencode/instructions.md) at `~/.config/opencode/AGENTS.md`, and [Claude Code](modules/home/claude-code/instructions.md) at `~/.claude/CLAUDE.md`. This file guides work in this repository.
 - Preserve `system.configurationRevision = inputs.self.rev or inputs.self.dirtyRev or null;` in `hosts/common/default.nix`.
 
 ## Validation and deployment

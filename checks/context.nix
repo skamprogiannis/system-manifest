@@ -172,10 +172,9 @@
   usbDmsOutputsFile = pkgs.writeText "usb-dms-outputs.lua" self.nixosConfigurations.usb.config.home-manager.users.stefan.xdg.configFile."hypr/dms/outputs.lua".text;
   shellcheckScripts =
     pkgs.lib.optionals desktopBannerlordEnabled [
-      "${homePackage "desktop" "bannerlord-codex"}/bin/bannerlord-codex"
+      "${homePackage "desktop" "player2-bannerlord"}/bin/player2-bannerlord"
     ]
     ++ [
-      "${homePackage "desktop" "chatgpt-desktop"}/bin/chatgpt"
       "${homePackage "desktop" "codex-cli-wrapped"}/codex-resources/voice/bin/codex-voice-host"
       "${homePackage "desktop" "ai-search"}/bin/ai-search"
       "${homePackage "desktop" "searxngctl"}/bin/searxngctl"
