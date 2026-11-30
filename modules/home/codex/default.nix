@@ -115,6 +115,22 @@
   };
   pinchtabVersion = "0.15.2";
   svelteMcpVersion = (builtins.fromJSON (builtins.readFile "${inputs.svelte-skills}/packages/mcp-stdio/package.json")).version;
+  marketingSkillDescriptions = {
+    copywriting = "Write or edit marketing copy while preserving the brand voice, substantiating claims, and matching the requested scope.";
+    cro = "Review marketing and storefront pages for conversion friction, clarity, trust, and evidence-backed experiment hypotheses.";
+    product-marketing = "Create or update shared product marketing context, audience, positioning, brand voice, objections, and verified learnings.";
+    schema = "Audit or implement search-engine structured data and JSON-LD, validate rendered markup, and check eligibility for rich results.";
+    seo-audit = "Audit search visibility, crawlability, indexing, metadata, site architecture, content, and technical SEO using available evidence.";
+  };
+  # Fetch only the selected skills and their bundled references, not the tool registry or installers.
+  marketingSkillsSource = pkgs.fetchgit {
+    url = "https://github.com/coreyhaines31/marketingskills.git";
+    rev = "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64";
+    hash = "sha256-bgTs72DjGwVgDKmrAUfd2HQp2LyC2wWCZAGBsqHGH1s=";
+    fetchSubmodules = false;
+    nonConeMode = true;
+    sparseCheckout = ["/LICENSE"] ++ map (name: "/skills/${name}/") (builtins.attrNames marketingSkillDescriptions);
+  };
   skillDir = source: {
     inherit source;
     force = true;
@@ -126,6 +142,7 @@
             if [ ! -f "$out/SKILL.md" ] && [ -f "$out/SKILL.src.md" ]; then
               cp "$out/SKILL.src.md" "$out/SKILL.md"
             fi
+            ${lib.optionalString (builtins.hasAttr skillName marketingSkillDescriptions) ''cp ${marketingSkillsSource}/LICENSE "$out/LICENSE"''}
             ${pkgs.python3}/bin/python3 - "$out/SKILL.md" ${lib.escapeShellArg skillName} ${lib.escapeShellArg description} <<'PY'
       from pathlib import Path
       import json
@@ -428,7 +445,7 @@
     (mkSkill "tdd" "${inputs.mattpocock-skills}/skills/engineering/tdd" "Use red-green-refactor test-driven development for features and bug fixes.")
     (mkSkill "prototype" "${inputs.mattpocock-skills}/skills/engineering/prototype" "Build a throwaway prototype to validate data, state, or UI design choices.")
     (mkSkill "socratic-tutor" "${inputs.janestreet-skills}/socratic-tutor" "Structured Socratic tutoring for explicit requests to teach, quiz, or drill a topic to mastery. Uses diagnostic placement, skill levels, and spaced review. Not for one-off explanations.")
-  ];
+  ] ++ lib.mapAttrsToList (name: description: mkSkill name "${marketingSkillsSource}/skills/${name}" description) marketingSkillDescriptions;
   skillDependencies = {
     tdd = ["code-review"];
   };
