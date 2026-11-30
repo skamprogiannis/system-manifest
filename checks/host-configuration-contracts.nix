@@ -43,20 +43,28 @@
   ctx.registry.host;
   claudeOnAllHosts = builtins.all (host: let
     hostHome = ctx.homeConfig host;
-    files = hostHome.home.file;
-    sharedSkills = builtins.filter (name: lib.hasPrefix ".agents/skills/" name) (builtins.attrNames files);
-    claudeSkills = builtins.filter (name: lib.hasPrefix ".claude/skills/" name) (builtins.attrNames files);
   in
     builtins.any (package: lib.getName package == "claude-code") hostHome.home.packages
-    && toString files.".claude/CLAUDE.md".source == toString ../modules/home/claude-code/instructions.md
-    && sharedSkills != []
-    && builtins.length sharedSkills == builtins.length claudeSkills
-    && builtins.all (name: let
-      claudeName = ".claude/skills/" + lib.removePrefix ".agents/skills/" name;
+    && toString hostHome.home.file.".claude/CLAUDE.md".source == toString ../modules/home/claude-code/instructions.md)
+  ctx.registry.host;
+  sharedAgentSkillsOnAllHosts = builtins.all (host: let
+    files = (ctx.homeConfig host).home.file;
+    sharedSkills = builtins.filter (name: lib.hasPrefix ".agents/skills/" name) (builtins.attrNames files);
+    hasSameSkills = prefix: let
+      clientSkills = builtins.filter (name: lib.hasPrefix prefix name) (builtins.attrNames files);
     in
-      builtins.hasAttr claudeName files
-      && toString files.${name}.source == toString files.${claudeName}.source)
-    sharedSkills)
+      builtins.length sharedSkills
+      == builtins.length clientSkills
+      && builtins.all (name: let
+        clientName = prefix + lib.removePrefix ".agents/skills/" name;
+      in
+        builtins.hasAttr clientName files
+        && toString files.${name}.source == toString files.${clientName}.source)
+      sharedSkills;
+  in
+    sharedSkills
+    != []
+    && builtins.all hasSameSkills [".claude/skills/" ".gemini/config/skills/"])
   ctx.registry.host;
   openCodeOnAllHosts = builtins.all (host: let
     hostHome = ctx.homeConfig host;
@@ -116,7 +124,9 @@ in {
   assert lib.assertMsg bannerlordAdaptersRemoved
   "The retired Bannerlord Codex and Player2 adapters must not be installed.";
   assert lib.assertMsg claudeOnAllHosts
-  "Claude Code, global instructions and the same skills as Codex must be installed on every host.";
+  "Claude Code and its global instructions must be installed on every host.";
+  assert lib.assertMsg sharedAgentSkillsOnAllHosts
+  "Codex/OpenCode, Claude Code and Antigravity must receive identical skill packages on every host.";
   assert lib.assertMsg openCodeOnAllHosts
   "OpenCode and its global instructions must be installed on every host.";
   assert lib.assertMsg wallpaperToolsOnAllHosts

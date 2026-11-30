@@ -114,6 +114,7 @@
     '';
   };
   pinchtabVersion = "0.15.2";
+  svelteMcpVersion = (builtins.fromJSON (builtins.readFile "${inputs.svelte-skills}/packages/mcp-stdio/package.json")).version;
   skillDir = source: {
     inherit source;
     force = true;
@@ -160,6 +161,22 @@
               'call the Skill tool with "codebase-design" for the vocabulary.',
               'read the installed `codebase-design` skill for the vocabulary.',
           )
+      if skill_name == "svelte-code-writer":
+          body = body.replace("npx @sveltejs/mcp", "npx --yes @sveltejs/mcp@${svelteMcpVersion}")
+          body = body.replace('"$state,$derived,$effect"', "'$state,$derived,$effect'")
+          body = body.replace("# Analyze inline code (escape $ as \\$)", "# Single quotes preserve rune names without shell expansion")
+          body = body.replace("let count = \\$state(0)", "let count = $state(0)")
+          body = body.replace(
+              "escape the `$` character as `\\$` to prevent shell variable substitution.",
+              "use single quotes around inline code or documentation section names to prevent shell variable substitution. Do not backslash-escape `$` inside single quotes. Prefer passing a file path when analyzing a component.",
+          )
+      if skill_name == "cloudflare":
+          # Optional sibling skills are not installed with this focused catalog.
+          body = re.sub(
+              r"\]\(\.\./([^\)]+)\)",
+              r"](https://github.com/cloudflare/skills/blob/${inputs.cloudflare-skills.rev}/skills/\1)",
+              body,
+          )
       if skill_name == "browser-automation":
           # The skill tracks upstream fixes; CLI examples target the packaged stable release.
           body = body.replace('`--timeout-ms <ms>`', '`--timeout <ms>`')
@@ -203,10 +220,12 @@
   mkSkill = name: source: description: {
     inherit name source description;
   };
-  sanitizedDeclarativeSkills = map (skill: {
-    inherit (skill) name description;
-    package = sanitizeSkill skill.name skill.description skill.source;
-  }) checkedDeclarativeSkills;
+  sanitizedDeclarativeSkills =
+    map (skill: {
+      inherit (skill) name description;
+      package = sanitizeSkill skill.name skill.description skill.source;
+    })
+    checkedDeclarativeSkills;
   skillHomeFile = skill: {
     name = ".agents/skills/${skill.name}";
     value = skillDir skill.package;
@@ -397,6 +416,10 @@
     (mkSkill "static-analysis" staticAnalysisSkill "Run scanner-backed security analysis with CodeQL, Semgrep, and SARIF interpretation.")
     (mkSkill "impeccable" impeccableSkill "Design, audit, and polish frontend interfaces, layouts, typography, motion, and UX details.")
     (mkSkill "modern-web-guidance" modernWebGuidance.skill "Consult local web-platform guides when choosing a browser API, native UI primitive, accessibility implementation, or compatibility fallback, or when asked to scan for legacy web patterns.")
+    (mkSkill "svelte-core-bestpractices" "${inputs.svelte-skills}/tools/skills/svelte-core-bestpractices" "Apply official Svelte guidance when writing or reviewing components and modules: runes, reactivity, effects, props, events, context, styling, and modern component patterns.")
+    (mkSkill "svelte-code-writer" "${inputs.svelte-skills}/tools/skills/svelte-code-writer" "Use the official Svelte CLI for documentation lookup and code analysis whenever creating, editing, or analyzing .svelte components and .svelte.ts or .svelte.js modules.")
+    (mkSkill "cloudflare" "${inputs.cloudflare-skills}/skills/cloudflare" "Use official Cloudflare references to choose and implement products, maintain R2, CDN, caching, tunnels, networking and security, and troubleshoot Cloudflare-proxied sites.")
+    (mkSkill "web-perf" "${inputs.cloudflare-skills}/skills/web-perf" "Audit and improve website loading, interaction performance, Core Web Vitals, rendering, and resource loading with browser measurements and source analysis.")
     (mkSkill "diagnose" "${inputs.mattpocock-skills}/skills/engineering/diagnosing-bugs" "Use a disciplined reproduce-minimize-hypothesize-instrument-fix loop for bugs and regressions.")
     (mkSkill "grilling" "${inputs.mattpocock-skills}/skills/productivity/grilling" "Grill users one decision at a time to stress-test plans and designs.")
     (mkSkill "domain-modeling" "${inputs.mattpocock-skills}/skills/engineering/domain-modeling" "Build and sharpen a project's domain vocabulary and architectural decisions.")

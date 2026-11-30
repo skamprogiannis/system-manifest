@@ -15,7 +15,7 @@ NixOS owns bootstrap tools, system services, hardware integration, and greeter a
 ## Highlights
 
 - **Desktop:** Hyprland, DMS, stable Ghostty from Nixpkgs, optional tmux for detachable terminal sessions, wallpaper-driven theming, Vesktop, Brave, and Spotify. The NVIDIA desktop uses normal compositor scheduling to avoid real-time CPU-limit termination during display changes; see [desktop maintenance](docs/system.md#nvidia-compositor-scheduling).
-- **Development:** Go 1.27.4, Python, TypeScript, Neovim/Nixvim, Codex CLI, Claude Code, reusable skills, and static-analysis tools on all hosts. Codex defaults to GPT-6.2 Sol. Opt-in `codex-auto` enables bounded native delegation with task-specific model/effort choices and native auto-review.
+- **Development:** Go 1.27.4, Python, TypeScript, Neovim/Nixvim, Codex CLI, Claude Code, reusable skills, and static-analysis tools on all hosts. Codex, Claude, OpenCode and Antigravity share the [skill catalog](docs/agent-skills.md), including official Svelte and Cloudflare guidance, web performance, and Modern Web Guidance. Codex defaults to GPT-6.2 Sol. Opt-in `codex-auto` enables bounded native delegation with task-specific model/effort choices and native auto-review.
 - **Local AI:** Desktop-only Ollama models, on-demand Open WebUI (DMS launcher), and always-on local SearXNG.
 - **Gaming:** Steam, GameMode, Gamescope, and optional Bannerlord speech.
 - **Productivity:** Dux Files (`Super+E`, folder links, and portal open/save dialogs), terminal Yazi (`y`), Transmission, local Whisper dictation (`Super+T`), Obsidian, and screenshots.

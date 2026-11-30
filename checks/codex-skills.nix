@@ -3,6 +3,7 @@
   inherit (ctx) desktopModernWebGuidancePackage desktopAntigravityModernWebGuidance;
   expectedSkills = [
     "browser-automation"
+    "cloudflare"
     "code-review"
     "codebase-design"
     "diagnose"
@@ -13,9 +14,12 @@
     "prototype"
     "socratic-tutor"
     "static-analysis"
+    "svelte-code-writer"
+    "svelte-core-bestpractices"
     "tdd"
     "technical-debt"
     "visual-explainer"
+    "web-perf"
   ];
   expectedSkillsJson = builtins.toFile "expected-codex-skills.json" (builtins.toJSON expectedSkills);
 in {
@@ -116,6 +120,11 @@ in {
       for reference in codeql semgrep sarif-parsing; do
         test -s "$skills_root/static-analysis/references/$reference/SKILL.md"
       done
+      test -s "$skills_root/svelte-core-bestpractices/references/attach.md"
+      test -s "$skills_root/svelte-core-bestpractices/references/svelte-reactivity.md"
+      test -s "$skills_root/cloudflare/references/r2/README.md"
+      test -s "$skills_root/cloudflare/references/tunnel/README.md"
+      test -s "$skills_root/web-perf/references/skill-feedback.md"
 
       package="${desktopModernWebGuidancePackage}"
       cli="$package/bin/modern-web-guidance"

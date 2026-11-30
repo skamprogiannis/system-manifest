@@ -59,6 +59,16 @@
       flake = false;
     };
 
+    svelte-skills = {
+      url = "github:sveltejs/ai-tools";
+      flake = false;
+    };
+
+    cloudflare-skills = {
+      url = "github:cloudflare/skills";
+      flake = false;
+    };
+
     pinchtab-src = {
       url = "github:pinchtab/pinchtab/a62662027f233444c579c29fbe42ad90df0d5bc7";
       flake = false;

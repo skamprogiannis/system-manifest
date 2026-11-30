@@ -20,6 +20,22 @@
         "type": "github"
       }
     },
+    "cloudflare-skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795540212,
+        "narHash": "sha256-50afPPoq1/Xd+es0P6HOoL7U0b9oT9dxUpPgq4n3UUQ=",
+        "owner": "cloudflare",
+        "repo": "skills",
+        "rev": "ff191de7d903788eceaf516a514ae7d3b56b924a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "cloudflare",
+        "repo": "skills",
+        "type": "github"
+      }
+    },
     "dank-greeter": {
       "inputs": {
         "dank-qml-common": "dank-qml-common",
@@ -314,6 +330,7 @@
     "root": {
       "inputs": {
         "catppuccin": "catppuccin",
+        "cloudflare-skills": "cloudflare-skills",
         "dank-greeter": "dank-greeter",
         "dms": "dms",
         "dux-files": "dux-files",
@@ -327,6 +344,7 @@
         "pinchtab-src": "pinchtab-src",
         "skwd-wall": "skwd-wall",
         "spicetify-nix": "spicetify-nix",
+        "svelte-skills": "svelte-skills",
         "trailofbits-skills": "trailofbits-skills",
         "visual-explainer": "visual-explainer"
       }
@@ -370,6 +388,22 @@
       "original": {
         "owner": "Gerg-L",
         "repo": "spicetify-nix",
+        "type": "github"
+      }
+    },
+    "svelte-skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795708858,
+        "narHash": "sha256-bzq0DlJmNRpIqFW9+40A/3zzwZSqFe2EFzLaRZ51R5Q=",
+        "owner": "sveltejs",
+        "repo": "ai-tools",
+        "rev": "5c3ad9bac30f332e3e539d0a36a2c7822c44def2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "sveltejs",
+        "repo": "ai-tools",
         "type": "github"
       }
     },
