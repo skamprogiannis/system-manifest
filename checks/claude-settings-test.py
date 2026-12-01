@@ -32,6 +32,49 @@ assert activated["theme"].startswith("custom:catppuccin-")
 assert activated["permissions"]["defaultMode"] == "auto"
 assert activated["worktree"]["baseRef"] == "head"
 
+# The status line script renders model, directory and limits, and tolerates
+# absent rate limits and a null context percentage.
+status = activated["statusLine"]
+assert status["type"] == "command"
+
+
+def render(payload):
+    done = subprocess.run(
+        [status["command"]],
+        input=json.dumps(payload),
+        capture_output=True,
+        text=True,
+        env={"HOME": "/home/example", "PATH": ""},
+    )
+    assert done.returncode == 0, done.stderr
+    return done.stdout
+
+
+full = render(
+    {
+        "model": {"display_name": "Sonnet 5.5"},
+        "workspace": {"current_dir": "/home/example/project"},
+        "rate_limits": {
+            "five_hour": {"used_percentage": 23.5},
+            "seven_day": {"used_percentage": 95.2},
+        },
+        "context_window": {"used_percentage": 8},
+    }
+)
+for expected in ("Sonnet 5.5", "~/project", "5h 24%", "7d 95%", "ctx 8%", "\x1b[31m"):
+    assert expected in full, (expected, full)
+
+sparse = render(
+    {
+        "model": {"display_name": "Sonnet 5.5"},
+        "cwd": "/srv/work",
+        "context_window": {"used_percentage": None},
+    }
+)
+assert "Sonnet 5.5" in sparse and "/srv/work" in sparse
+assert "5h" not in sparse and "7d" not in sparse and "ctx" not in sparse
+assert render({}).strip() == ""
+
 # Managed keys win; Claude-owned keys and sibling nested keys survive.
 state = {
     "theme": "dark-ansi",

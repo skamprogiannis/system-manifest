@@ -14,6 +14,11 @@
     ${pkgs.python3}/bin/python3 ${./catppuccin-theme.py} \
       ${config.catppuccin.sources.palette}/palette.json ${flavor} "$out"
   '';
+  statusline = pkgs.writeShellApplication {
+    name = "claude-statusline";
+    runtimeInputs = [pkgs.coreutils pkgs.jq];
+    text = builtins.readFile ./statusline.sh;
+  };
   # Settings owned by this configuration. Claude Code keeps writing its own
   # state to the same file, so the merge below only overrides these keys.
   settingsSeed = pkgs.writeText "claude-settings-seed.json" (builtins.toJSON {
@@ -23,6 +28,10 @@
     permissions.defaultMode = "auto";
     useAutoModeDuringPlan = true;
     worktree.baseRef = "head";
+    statusLine = {
+      type = "command";
+      command = "${statusline}/bin/claude-statusline";
+    };
   });
   mcpSeed = pkgs.writeText "claude-mcp-seed.json" (builtins.toJSON {
     mcpServers = lib.mapAttrs (_: server:

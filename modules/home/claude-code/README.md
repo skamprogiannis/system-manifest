@@ -33,6 +33,11 @@ Catppuccin palette and follows `catppuccin.flavor`. The theme uses the `dark`
 base with truecolor overrides, so it needs a truecolor terminal. Reselect it
 in `/theme` if a session starts with another theme.
 
+The status line (`statusline.sh`, installed as `claude-statusline`) shows the
+model, working directory, 5-hour and 7-day subscription usage, and context use.
+Usage turns yellow at 75% and red at 90%. Rate limits appear only for
+subscription accounts and only after the first response in a session.
+
 Bell notifications use Claude's `terminal_bell` channel. Ghostty turns the BEL
 into Hyprland attention, and tmux forwards it with `bell-action any`.
 
