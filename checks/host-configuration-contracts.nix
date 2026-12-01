@@ -39,7 +39,8 @@
   in
     !(hostHome.systemd.user.services ? bannerlord-codex)
     && !(hostHome.systemd.user.services ? player2-ai-influence)
-    && !(builtins.any (package: builtins.elem (lib.getName package) ["bannerlord-codex" "player2-bannerlord"]) hostHome.home.packages))
+    && !(hostHome.systemd.user.services ? bannerlord-speech)
+    && !(builtins.any (package: builtins.elem (lib.getName package) ["bannerlord-codex" "player2-bannerlord" "bannerlord-speech-runtime"]) hostHome.home.packages))
   ctx.registry.host;
   claudeOnAllHosts = builtins.all (host: let
     hostHome = ctx.homeConfig host;
@@ -122,7 +123,7 @@ in {
   assert lib.assertMsg guiRemovedOnAllHosts
   "The ChatGPT desktop application must not be installed.";
   assert lib.assertMsg bannerlordAdaptersRemoved
-  "The retired Bannerlord Codex and Player2 adapters must not be installed.";
+  "The retired Bannerlord Codex, Player2 and speech tooling must not be installed.";
   assert lib.assertMsg claudeOnAllHosts
   "Claude Code and its global instructions must be installed on every host.";
   assert lib.assertMsg sharedAgentSkillsOnAllHosts

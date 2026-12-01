@@ -7,7 +7,6 @@
     ../../modules/home/dms/desktop.nix
     ../../modules/home/scripts/ai-search.nix
     ../../modules/home/scripts/usb.nix
-    ../../modules/home/bannerlord
     ../../modules/home/desktop-dictation
   ];
 
@@ -18,8 +17,6 @@
   ];
 
   system_manifest.scripts.enableSetupPersistentUsb = false;
-  system_manifest.bannerlord.enable = false;
-  system_manifest.bannerlord.speech.enable = false;
   system_manifest.desktopDictation.enable = true;
 
   wayland.windowManager.hyprland.settings = {

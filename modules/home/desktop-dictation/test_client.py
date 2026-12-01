@@ -12,20 +12,6 @@ SPEC.loader.exec_module(client)
 
 
 class ClientTests(unittest.TestCase):
-    def test_detects_bannerlord_using_the_full_command_line(self):
-        calls = []
-        original = client.subprocess.run
-        try:
-            def run(args, **kwargs):
-                calls.append((args, kwargs))
-                return SimpleNamespace(returncode=0)
-            client.subprocess.run = run
-            self.assertTrue(client.game_is_open())
-        finally:
-            client.subprocess.run = original
-        self.assertEqual(calls[0][0][:2], ['pgrep', '-f'])
-        self.assertIn('Bannerlord', calls[0][0][2])
-
     def test_stop_copies_text_without_conflicting_stdin(self):
         with TemporaryDirectory() as directory:
             runtime = Path(directory)

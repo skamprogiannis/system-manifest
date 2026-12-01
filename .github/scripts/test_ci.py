@@ -66,7 +66,7 @@ class SelectorTests(unittest.TestCase):
                 self.assertEqual(ci.selection(REGISTRY, [path])['hosts'], [host])
 
     def test_shared_runtime_and_package_changes_select_all_hosts(self):
-        for path in ['flake.lock', 'flake.nix', 'hosts/common/default.nix', 'home.nix', 'modules/home/bannerlord-speech/package.nix', 'modules/home/wallpaper/wallpaper-sync.py', 'modules/home/neovim/packages.nix']:
+        for path in ['flake.lock', 'flake.nix', 'hosts/common/default.nix', 'home.nix', 'modules/home/desktop-dictation/package.nix', 'modules/home/wallpaper/wallpaper-sync.py', 'modules/home/neovim/packages.nix']:
             with self.subTest(path=path):
                 self.assertEqual(ci.selection(REGISTRY, [path])['hosts'], ['desktop', 'usb', 'laptop'])
 
@@ -84,9 +84,9 @@ class SelectorTests(unittest.TestCase):
         plan = ci.selection(REGISTRY, ['checks/neovim-hover.lua'])
         self.assertEqual(plan['hosts'], [])
         self.assertCountEqual(plan['support'], ['neovim-langmap', 'neovim-lsp-health', 'ci-registry'])
-        speech = ci.selection(REGISTRY, ['checks/bannerlord-speech.nix'])
-        self.assertEqual(speech['hosts'], ['desktop'])
-        self.assertCountEqual(speech['units'], ['bannerlord-speech-unit', 'host-configuration-contracts'])
+        dictation = ci.selection(REGISTRY, ['checks/desktop-dictation.nix'])
+        self.assertEqual(dictation['hosts'], ['desktop'])
+        self.assertCountEqual(dictation['units'], ['desktop-dictation-unit', 'host-configuration-contracts'])
 
     def test_installed_environment_test_changes_select_owning_host(self):
         for host in ['desktop', 'usb']:
@@ -113,15 +113,15 @@ class SelectorTests(unittest.TestCase):
             with self.subTest(path=path):
                 plan = ci.selection(REGISTRY, [path])
                 self.assertEqual(plan['hosts'], ['desktop', 'usb', 'laptop'])
-                self.assertIn('bannerlord-speech-unit', plan['units'])
+                self.assertIn('desktop-dictation-unit', plan['units'])
                 self.assertIn('codex-auto', plan['support'])
 
     def test_diff_parser_retains_deleted_and_both_renamed_paths(self):
-        paths = ci.parse_diff(b'D\0modules/home/bannerlord-speech/engine.py\0R100\0modules/home/codex/instructions.md\0docs/new\nname.md\0')
-        self.assertEqual(paths, ['modules/home/bannerlord-speech/engine.py', 'modules/home/codex/instructions.md', 'docs/new\nname.md'])
+        paths = ci.parse_diff(b'D\0modules/home/desktop-dictation/engine.py\0R100\0modules/home/codex/instructions.md\0docs/new\nname.md\0')
+        self.assertEqual(paths, ['modules/home/desktop-dictation/engine.py', 'modules/home/codex/instructions.md', 'docs/new\nname.md'])
         plan = ci.selection(REGISTRY, paths)
         self.assertEqual(plan['hosts'], ['desktop', 'usb', 'laptop'])
-        self.assertIn('bannerlord-speech-unit', plan['units'])
+        self.assertIn('desktop-dictation-unit', plan['units'])
         self.assertIn('codex-auto', plan['support'])
         with self.assertRaises(ValueError):
             ci.parse_diff(b'R100\0missing-second-path\0')
@@ -180,14 +180,14 @@ class GitFixtureTests(unittest.TestCase):
 
     def test_deleted_runtime_and_rename_into_docs_still_select_runtime(self):
         self.write('modules/home/codex/instructions.md', 'same contents')
-        self.write('modules/home/bannerlord-speech/engine.py', 'service')
+        self.write('modules/home/desktop-dictation/engine.py', 'service')
         base = self.commit()
         Path('docs').mkdir()
         self.command('mv', 'modules/home/codex/instructions.md', 'docs/old-prompt.md')
-        Path('modules/home/bannerlord-speech/engine.py').unlink()
+        Path('modules/home/desktop-dictation/engine.py').unlink()
         head = self.commit()
         paths = ci.changed_paths('push', {}, head, base)
-        self.assertCountEqual(paths, ['modules/home/codex/instructions.md', 'docs/old-prompt.md', 'modules/home/bannerlord-speech/engine.py'])
+        self.assertCountEqual(paths, ['modules/home/codex/instructions.md', 'docs/old-prompt.md', 'modules/home/desktop-dictation/engine.py'])
         self.assertIn('codex-auto', ci.selection(REGISTRY, paths)['support'])
 
     def test_missing_and_nonancestor_baselines_fall_back_to_full(self):
@@ -208,7 +208,7 @@ class GitFixtureTests(unittest.TestCase):
         paths = ci.changed_paths('push', {}, head, self.base)
         plan = ci.selection(REGISTRY, paths)
         self.assertEqual(plan['hosts'], ['desktop', 'usb', 'laptop'])
-        self.assertIn('bannerlord-speech-unit', plan['units'])
+        self.assertIn('desktop-dictation-unit', plan['units'])
         self.assertIn('codex-auto', plan['support'])
 
     def test_api_unavailability_is_a_full_baseline_fallback(self):

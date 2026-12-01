@@ -25,8 +25,8 @@
     ./codex-skills.nix
     ./claude-code.nix
     ./codex-auto.nix
-    ./bannerlord-speech-unit.nix
-    ./bannerlord-speech.nix
+    ./desktop-dictation-unit.nix
+    ./desktop-dictation.nix
     ./script-smoke.nix
     ./shellcheck.nix
     ./ci-registry.nix

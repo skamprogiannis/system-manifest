@@ -10,7 +10,6 @@ import urllib.request
 
 PORT = 11437
 UNIT = 'desktop-dictation.service'
-GAME_UNIT = 'bannerlord-speech.service'
 
 
 def runtime_dir():
@@ -32,11 +31,6 @@ def notify(summary, body=''):
 def run_systemctl(*args):
     return subprocess.run(['systemctl', '--user', *args], check=False,
                           stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-
-
-def game_is_open():
-    return subprocess.run(['pgrep', '-f', r'[/\\]Bannerlord\.exe(?: |$)'], check=False,
-                          stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0
 
 
 def token():
@@ -79,9 +73,6 @@ def stop_service():
 
 
 def start():
-    if game_is_open() or run_systemctl('is-active', '--quiet', GAME_UNIT).returncode == 0:
-        notify('Dictation unavailable', 'Close Bannerlord before using desktop dictation.')
-        return 1
     if state_path().exists():
         return 0
     if run_systemctl('start', UNIT).returncode != 0:

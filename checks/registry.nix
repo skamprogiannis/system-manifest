@@ -16,8 +16,8 @@
     "codex-skills"
     "claude-code"
     "codex-auto"
-    "bannerlord-speech"
-    "bannerlord-speech-unit"
+    "desktop-dictation"
+    "desktop-dictation-unit"
     "desktop-installed-environment"
     "usb-installed-environment"
     "script-smoke"
@@ -29,7 +29,7 @@
   # CI owns one assignment per check; full flake checks retain the public groups above.
   ci = {
     hostChecks = {
-      desktop = ["desktop" "bannerlord-speech" "desktop-installed-environment"];
+      desktop = ["desktop" "desktop-dictation" "desktop-installed-environment"];
       usb = ["usb" "usb-initrd-ordering" "usb-steam" "usb-update-integration" "usb-installed-environment"];
       laptop = ["laptop"];
     };
@@ -41,7 +41,7 @@
       registry = ["ci-registry"];
     };
     unitGroups = {
-      speech = ["bannerlord-speech-unit"];
+      dictation = ["desktop-dictation-unit"];
       configuration = ["host-configuration-contracts"];
       go = ["go-toolchain"];
     };
@@ -69,16 +69,16 @@
         units = [];
       };
       codex = {
-        prefixes = ["modules/home/codex/" "modules/home/claude-code/" "modules/home/antigravity/" "modules/home/bannerlord/"];
+        prefixes = ["modules/home/codex/" "modules/home/claude-code/" "modules/home/antigravity/"];
         checkPrefixes = ["codex-" "claude-" "fixtures/codex-"];
         support = ["codex" "scripts"];
         units = [];
       };
-      speech = {
-        prefixes = ["modules/home/bannerlord-speech/" "modules/home/desktop-dictation/"];
-        checkPrefixes = ["bannerlord-speech"];
+      dictation = {
+        prefixes = ["modules/home/desktop-dictation/"];
+        checkPrefixes = ["desktop-dictation"];
         support = ["scripts"];
-        units = ["speech"];
+        units = ["dictation"];
       };
       usb = {
         prefixes = ["modules/home/scripts/usb/"];

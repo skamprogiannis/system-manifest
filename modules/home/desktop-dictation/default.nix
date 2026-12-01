@@ -4,10 +4,10 @@
   lib,
   ...
 }: let
-  runtime = pkgs.callPackage ../bannerlord-speech/package.nix {dictationOnly = true;};
+  runtime = pkgs.callPackage ./package.nix {};
   desktopDictation = pkgs.writeShellApplication {
     name = "desktop-dictation";
-    runtimeInputs = [pkgs.libnotify pkgs.procps pkgs.systemd pkgs.wl-clipboard];
+    runtimeInputs = [pkgs.libnotify pkgs.systemd pkgs.wl-clipboard];
     text = ''
       exec ${pkgs.python3}/bin/python3 ${./client.py} "$@"
     '';
@@ -30,7 +30,7 @@ in {
       };
       Service = {
         Type = "simple";
-        ExecStart = "${runtime}/bin/bannerlord-speech-service --dictation-only --port 11437 --runtime-dir %t/desktop-dictation";
+        ExecStart = "${runtime}/bin/desktop-dictation-service --port 11437 --runtime-dir %t/desktop-dictation";
         RuntimeDirectory = "desktop-dictation";
         RuntimeDirectoryMode = "0700";
         UMask = "0077";

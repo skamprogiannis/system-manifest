@@ -17,7 +17,7 @@ NixOS owns bootstrap tools, system services, hardware integration, and greeter a
 - **Desktop:** Hyprland, DMS, stable Ghostty from Nixpkgs, optional tmux for detachable terminal sessions, wallpaper-driven theming, Vesktop, Brave, and Spotify. The NVIDIA desktop uses normal compositor scheduling to avoid real-time CPU-limit termination during display changes; see [desktop maintenance](docs/system.md#nvidia-compositor-scheduling).
 - **Development:** Go 1.27.4, Python, TypeScript, Neovim/Nixvim, Codex CLI, Claude Code, reusable skills, and static-analysis tools on all hosts. Codex, Claude, OpenCode and Antigravity share the [skill catalog](docs/agent-skills.md), including official Svelte and Cloudflare guidance, web performance, Modern Web Guidance, and selected marketing, SEO, AI-search, conversion and copywriting skills. Codex defaults to GPT-6.2 Sol. Opt-in `codex-auto` enables bounded native delegation with task-specific model/effort choices and native auto-review.
 - **Local AI:** Desktop-only Ollama models, on-demand Open WebUI (DMS launcher), and always-on local SearXNG.
-- **Gaming:** Steam with GameMode and Gamescope on the desktop; portable Steam on the USB, with a temporary host-SSD library in host-scratch boots. Bannerlord speech is packaged but disabled.
+- **Gaming:** Steam with GameMode and Gamescope on the desktop; portable Steam on the USB, with a temporary host-SSD library in host-scratch boots.
 - **Productivity:** Dux Files (`Super+E`, folder links, and portal open/save dialogs), terminal Yazi (`y`), Transmission, local Whisper dictation (`Super+T`), Obsidian, and screenshots.
 - **Portability:** USB squashfs store, rollback generations, shared DMS appearance with portable display handling, optional encrypted host scratch, and Codex session sync.
 
@@ -73,7 +73,7 @@ On the desktop, `services.ollama.syncModels = true` removes **every undeclared O
 - [Visual design](DESIGN.md) and [product principles](PRODUCT.md).
 - [Claude Code workflow](modules/home/claude-code/README.md): shared skills, user MCP configuration, and native delegation.
 - [Codex workflow](modules/home/codex/WORKFLOW.md): global defaults are installed as `~/.codex/AGENTS.md`; the detailed delegation policy is loaded from `~/.codex/DELEGATION.md` when assigning agents.
-- CPU-only [desktop dictation](modules/home/desktop-dictation/README.md) remains enabled. [Bannerlord speech](modules/home/bannerlord-speech/README.md) is optional and currently disabled.
+- [Desktop dictation](modules/home/desktop-dictation/README.md): CPU-only Whisper service, privacy limits, and key bindings.
 
 ## License
 

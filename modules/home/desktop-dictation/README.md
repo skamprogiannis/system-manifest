@@ -1,14 +1,19 @@
 # Desktop local dictation
 
 Enabled with `system_manifest.desktopDictation.enable = true` in
-`hosts/desktop/home-manager.nix`, independently of Bannerlord speech. It uses
-CPU-only Whisper and does not require the CUDA synthesis dependencies.
+`hosts/desktop/home-manager.nix`. It uses a CPU-only Whisper runtime
+(`package.nix`) with the pinned `ggml-base.en` model and needs no GPU.
 
 Hold `Super+T` to start an English recording and release it to transcribe
-locally with Whisper. The completed transcription is copied to the Wayland
-clipboard; it is not typed into the focused application. Notes uses `Super+N`.
+locally. The transcription is copied to the Wayland clipboard; it is not typed
+into the focused application. Recordings stop automatically after 30 seconds.
 
-The desktop-only service starts only while the key is held and stops after the
-result is copied. It writes no recording or plaintext transcription to a
-persistent file or log. It refuses to start while Bannerlord or its speech
-service is active, so it cannot contend with a game session.
+The `desktop-dictation` user service starts only while the key is held and stops
+after the result is copied. It listens on `127.0.0.1:11437`, accepts only
+requests carrying a per-start token from its private runtime directory, and
+rejects browser origins. It writes no recording or plaintext transcription to a
+persistent file or log.
+
+`checks/desktop-dictation-unit.nix` runs the client and service tests;
+`checks/desktop-dictation.nix` validates the packaged runtime and the service
+unit.
