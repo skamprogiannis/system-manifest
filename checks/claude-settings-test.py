@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+import time
 
 home = Path(sys.argv[1])
 merger = Path(sys.argv[2])
@@ -54,15 +55,20 @@ full = render(
     {
         "model": {"display_name": "Sonnet 5.5"},
         "effort": {"level": "xhigh"},
+        "session_name": "status line work",
+        "prompt_cache": {"warm": False},
         "workspace": {"current_dir": "/home/example/project"},
         "rate_limits": {
-            "five_hour": {"used_percentage": 23.5},
+            "five_hour": {
+                "used_percentage": 23.5,
+                "resets_at": int(time.time()) + 7500,
+            },
             "seven_day": {"used_percentage": 95.2},
         },
         "context_window": {"used_percentage": 8},
     }
 )
-for expected in ("Sonnet 5.5", "xhigh", "~/project", "5h 24%", "7d 95%", "ctx 8%", "\x1b[31m"):
+for expected in ("Sonnet 5.5", "xhigh", "~/project", "status line work", "5h 24% ↻2h", "cache cold", "5h 24%", "7d 95%", "ctx 8%", "\x1b[31m"):
     assert expected in full, (expected, full)
 
 sparse = render(
@@ -73,9 +79,12 @@ sparse = render(
     }
 )
 assert "Sonnet 5.5" in sparse and "/srv/work" in sparse
-assert "xhigh" not in sparse
+assert "xhigh" not in sparse and "cache" not in sparse and "↻" not in sparse
 assert "5h" not in sparse and "7d" not in sparse and "ctx" not in sparse
 assert render({}).strip() == ""
+assert "cache warm" in render({"prompt_cache": {"warm": True}})
+expired = render({"rate_limits": {"five_hour": {"used_percentage": 5, "resets_at": 1}}})
+assert "5h 5%" in expired and "↻" not in expired
 
 # Managed keys win; Claude-owned keys and sibling nested keys survive.
 state = {
