@@ -10,6 +10,7 @@ assert lib.assertMsg (builtins.elem hostType ["desktop" "usb" "laptop"]) "hostTy
   stylusExtensionId = "clngdbkpkpeebahjckkjfobafhncgmne";
   rabbyExtensionId = "acmacodkjbdgmoleebolmdjonilkdbch";
   pearpassExtensionId = "pdeffakfmcdnjjafophphgmddmigpejh";
+  claudeExtensionId = "fcoeoabgfenejglbffodgkkbkcdhcgfn";
   vimiumCSeedLocalDir = ./brave/vimium-c/local-settings;
   vimiumCSeedSyncDir = ./brave/vimium-c/sync-settings;
   bravePreferencePatch = builtins.toJSON {
@@ -76,10 +77,24 @@ assert lib.assertMsg (builtins.elem hostType ["desktop" "usb" "laptop"]) "hostTy
         ];
       };
     };
-    extensions.pinned_extensions = [
-      vimiumCExtensionId
-      pearpassExtensionId
-    ];
+    extensions = {
+      pinned_extensions = [
+        pearpassExtensionId
+        claudeExtensionId
+        vimiumCExtensionId
+      ];
+      # Extension shortcut overrides. Vimium C unmaps <a-c> so Alt+C reaches Claude.
+      commands = lib.mapAttrs' (key: command_name:
+        lib.nameValuePair "linux:${key}" {
+          inherit command_name;
+          extension = claudeExtensionId;
+          global = false;
+        }) {
+        "Alt+C" = "toggle-side-panel";
+        "Alt+G" = "focus-side-panel";
+        "Alt+X" = "stop-claude";
+      };
+    };
     browser = {
       enable_spellchecking = true;
       show_home_button = false;
@@ -212,6 +227,7 @@ in {
       {id = stylusExtensionId;} # Stylus — custom CSS for catppuccin userstyles
       {id = rabbyExtensionId;}
       {id = pearpassExtensionId;}
+      {id = claudeExtensionId;}
     ];
   };
 
