@@ -18,6 +18,24 @@ local HTTP options for an unchanged endpoint are preserved. Invalid JSON or a
 symlink is left untouched; resolve it before retrying activation. Close active
 Claude sessions before rebuilding. No Claude OAuth tokens enter the Nix store.
 
+## Settings and theme
+
+Home Manager applies a small set of managed keys to `~/.claude/settings.json`
+on activation: custom theme, vim editor mode, terminal-bell notifications, auto
+permission mode (also during plan mode) and `worktree.baseRef = "head"`.
+Everything else in that file, including `model`, plugins and other `/config`
+toggles, is left as Claude Code wrote it. Changes made with `/config` to a
+managed key last until the next rebuild, which restores the declared value.
+Edit the seed in `default.nix` to change a managed key permanently.
+
+`~/.claude/themes/catppuccin-<flavor>.json` is generated from the shared
+Catppuccin palette and follows `catppuccin.flavor`. The theme uses the `dark`
+base with truecolor overrides, so it needs a truecolor terminal. Reselect it
+in `/theme` if a session starts with another theme.
+
+Bell notifications use Claude's `terminal_bell` channel. Ghostty turns the BEL
+into Hyprland attention, and tmux forwards it with `bell-action any`.
+
 ## Delegation
 
 Prefer native subagents for bounded exploration, implementation and independent
