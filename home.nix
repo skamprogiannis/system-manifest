@@ -67,7 +67,7 @@
     imagemagick
     jq
     nil
-    nodejs_24
+    (pkgs.callPackage ./modules/home/nodejs/package.nix {})
     pacvim
     pandoc
     playwright-test
