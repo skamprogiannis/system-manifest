@@ -2,6 +2,7 @@
   inherit (ctx) desktopPinchtabPackage desktopCodexSkillsRoot desktopPinchtabConfigActivationFile pkgs;
   inherit (ctx) desktopModernWebGuidancePackage desktopAntigravityModernWebGuidance;
   expectedSkills = [
+    "ai-seo"
     "browser-automation"
     "cloudflare"
     "code-review"
@@ -130,9 +131,10 @@ in {
       test -s "$skills_root/cloudflare/references/r2/README.md"
       test -s "$skills_root/cloudflare/references/tunnel/README.md"
       test -s "$skills_root/web-perf/references/skill-feedback.md"
-      for skill in copywriting cro product-marketing schema seo-audit; do
+      for skill in ai-seo copywriting cro product-marketing schema seo-audit; do
         test -s "$skills_root/$skill/LICENSE"
       done
+      test -s "$skills_root/ai-seo/references/content-patterns.md"
       test -s "$skills_root/copywriting/references/copy-frameworks.md"
       test -s "$skills_root/cro/references/form.md"
       test -s "$skills_root/product-marketing/references/brand-voice.md"

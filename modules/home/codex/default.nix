@@ -116,6 +116,7 @@
   pinchtabVersion = "0.15.2";
   svelteMcpVersion = (builtins.fromJSON (builtins.readFile "${inputs.svelte-skills}/packages/mcp-stdio/package.json")).version;
   marketingSkillDescriptions = {
+    ai-seo = "Improve how AI answer engines find, cite, and recommend a site: AI visibility checks, citation patterns, extractable content, and AI crawler access.";
     copywriting = "Write or edit marketing copy while preserving the brand voice, substantiating claims, and matching the requested scope.";
     cro = "Review marketing and storefront pages for conversion friction, clarity, trust, and evidence-backed experiment hypotheses.";
     product-marketing = "Create or update shared product marketing context, audience, positioning, brand voice, objections, and verified learnings.";
@@ -126,7 +127,7 @@
   marketingSkillsSource = pkgs.fetchgit {
     url = "https://github.com/coreyhaines31/marketingskills.git";
     rev = "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64";
-    hash = "sha256-bgTs72DjGwVgDKmrAUfd2HQp2LyC2wWCZAGBsqHGH1s=";
+    hash = "sha256-ALG4lZD9ubCzfyqzYHE/i2MH9/pDwsOC0yHCNhnQ7cs=";
     fetchSubmodules = false;
     nonConeMode = true;
     sparseCheckout = ["/LICENSE"] ++ map (name: "/skills/${name}/") (builtins.attrNames marketingSkillDescriptions);

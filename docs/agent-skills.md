@@ -16,6 +16,7 @@ and marketing:
 | `cloudflare` | Official product guidance and bundled references for R2, caching, networking, security and other Cloudflare services. |
 | `web-perf` | Browser performance audits, Core Web Vitals, resource loading and source analysis. |
 | `product-marketing` | Shared project marketing context, positioning, audience, brand voice and verified learnings. |
+| `ai-seo` | AI answer-engine visibility checks, citation patterns, extractable content and AI crawler access. |
 | `seo-audit` | Evidence-led technical SEO, crawl and index checks, and prioritized recommendations. |
 | `schema` | Structured data and search rich-result eligibility and validation. |
 | `cro` | Conversion friction, clarity, trust, and experiment hypotheses. |
@@ -34,7 +35,7 @@ source/network analysis remains available and the agent must distinguish that
 from measured browser metrics. Cloudflare's optional sibling skills are not
 installed; their links point to the pinned upstream revision.
 
-The five marketing skills come from [Marketing Skills](https://github.com/coreyhaines31/marketingskills).
+The six marketing skills come from [Marketing Skills](https://github.com/coreyhaines31/marketingskills).
 The catalog uses a revision- and content-hash-pinned sparse Git checkout in
 `modules/home/codex/default.nix`, including each selected skill directory and
 the MIT license. No npm skill installer, marketing CLI, MCP server or third-party
