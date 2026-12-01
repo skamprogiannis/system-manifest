@@ -8,6 +8,7 @@ field() {
 }
 
 model=$(field '.model.display_name')
+effort=$(field '.effort.level')
 dir=$(field '.workspace.current_dir // .cwd')
 five_hour=$(field '.rate_limits.five_hour.used_percentage')
 seven_day=$(field '.rate_limits.seven_day.used_percentage')
@@ -38,7 +39,12 @@ case "$dir" in
 esac
 
 segments=()
-[ -z "$model" ] || segments+=("$(printf '%b%s%b' "$blue" "$model" "$reset")")
+if [ -n "$model" ]; then
+  rendered=$(printf '%b%s%b' "$blue" "$model" "$reset")
+  # Effort is absent for models that do not support it.
+  [ -z "$effort" ] || rendered+=$(printf ' %b%s%b' "$dim" "$effort" "$reset")
+  segments+=("$rendered")
+fi
 [ -z "$dir" ] || segments+=("$dir")
 for item in "5h:$five_hour" "7d:$seven_day" "ctx:$context"; do
   rendered=$(usage "${item%%:*}" "${item#*:}")
