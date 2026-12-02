@@ -2,6 +2,8 @@
 
 The check registry and CI jobs are defined by `checks/registry.nix`, `checks/`, and `.github/workflows/`. See the [README](../README.md) for the shortest rebuild path.
 
+> **Hosted CI is disabled.** The **Validate** and **Validate Full Desktop** workflows are disabled in the GitHub repository settings, so pushes and PRs do not run them. Validate locally with `nix flake check` or `nixos-rebuild dry-build --flake .#desktop`. The workflow files remain and stay linted; re-enable with `gh workflow enable Validate` and `gh workflow enable "Validate Full Desktop"`. The sections below describe their behavior when enabled.
+
 ## Flake check (all host builds)
 
 ```bash
