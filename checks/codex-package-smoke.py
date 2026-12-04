@@ -12,6 +12,7 @@ import sys
 import tempfile
 import threading
 import time
+import tomllib
 
 
 def check_voice_devices(package, env, require_defaults=False):
@@ -135,6 +136,10 @@ def check_account_read(codex, root, env, check_config=False):
         assert account["requiresOpenaiAuth"] is True, account
         assert account.get("workspaceRouting") is None, account
         if check_config:
+            with (Path(env["CODEX_HOME"]) / "config.toml").open("rb") as config_file:
+                source_config = tomllib.load(config_file)
+            # 0.174 keeps realtime.voice as an input-only legacy preference.
+            assert source_config["realtime"]["voice"] == "vale", source_config["realtime"]
             send({"id": 3, "method": "config/read", "params": {"includeLayers": False}})
             config = response(3)["config"]
             assert config["model"] == "gpt-6.2-sol", config
@@ -143,7 +148,6 @@ def check_account_read(codex, root, env, check_config=False):
             assert config["agents"]["default_subagent_model"] == "gpt-6.2-sol", config["agents"]
             assert config["agents"]["default_subagent_reasoning_effort"] == "medium", config["agents"]
             assert config["features"]["realtime_conversation"] is True, config["features"]
-            assert config["realtime"]["voice"] == "vale", config["realtime"]
         print("Codex account/read bootstrap verified without credentials")
     finally:
         process.stdin.close()
