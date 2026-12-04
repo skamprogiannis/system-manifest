@@ -50,6 +50,29 @@ in {
         if key not in data:
             data[key] = value
 
+    # Seed missing widget geometry without replacing positions changed in DMS.
+    position_defaults = defaults.get("desktopWidgetInstancePositions", {})
+    positions = data.get("desktopWidgetInstancePositions")
+    if not isinstance(positions, dict):
+        positions = {}
+    for instance_id, instance_defaults in position_defaults.items():
+        if not isinstance(instance_defaults, dict):
+            continue
+        instance_positions = positions.get(instance_id)
+        if not isinstance(instance_positions, dict):
+            instance_positions = {}
+            positions[instance_id] = instance_positions
+        for position_key, geometry_defaults in instance_defaults.items():
+            if not isinstance(geometry_defaults, dict):
+                continue
+            geometry = instance_positions.get(position_key)
+            if not isinstance(geometry, dict):
+                geometry = {}
+                instance_positions[position_key] = geometry
+            for key, value in geometry_defaults.items():
+                geometry.setdefault(key, value)
+    data["desktopWidgetInstancePositions"] = positions
+
     if data.get("wallpaperTransition") not in allowed_transitions:
         data["wallpaperTransition"] = defaults["wallpaperTransition"]
 

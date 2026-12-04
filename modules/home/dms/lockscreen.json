@@ -18,7 +18,7 @@
           "showDigitalSeconds": false,
           "showAnalogNumbers": false,
           "showAnalogSeconds": true,
-          "autoPosition": true,
+          "autoPosition": false,
           "colorMode": "default",
           "customColor": "#ffffff",
           "rounded": true,
@@ -113,6 +113,13 @@
   },
   "sessionDefaults": {
     "desktopWidgetInstancePositions": {
+      "lock_clock": {
+        "_synced": {
+          "x": 0,
+          "y": 0.022222222222222223,
+          "anchorX": "center"
+        }
+      },
       "lock_auth": {
         "_synced": {
           "width": 150,
