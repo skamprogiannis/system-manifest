@@ -209,17 +209,17 @@
     "impeccable": {
       "flake": false,
       "locked": {
-        "lastModified": 1795043359,
-        "narHash": "sha256-Oe6bsIJqTjfk3BWA+tm10qj+u3zkBzCJ7eIpzsgKtL0=",
+        "lastModified": 1796357448,
+        "narHash": "sha256-88Pp93UkW7Gxt8AoQWo7n9J/siIeajJsqwRxl2wmMrk=",
         "owner": "pbakaus",
         "repo": "impeccable",
-        "rev": "80f576894c6157cd895f749565e8755f8406bce2",
+        "rev": "4618c769d873a87f3a3df5c82bb90db1a0aeb722",
         "type": "github"
       },
       "original": {
         "owner": "pbakaus",
         "repo": "impeccable",
-        "rev": "80f576894c6157cd895f749565e8755f8406bce2",
+        "rev": "4618c769d873a87f3a3df5c82bb90db1a0aeb722",
         "type": "github"
       }
     },

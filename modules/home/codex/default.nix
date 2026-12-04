@@ -418,7 +418,7 @@
   impeccableEngineVersion = lib.strings.trim (builtins.readFile "${impeccableSource}/scripts/VERSION");
   impeccableEngine = pkgs.fetchurl {
     url = "https://github.com/pbakaus/impeccable/releases/download/engine-v${impeccableEngineVersion}/impeccable-linux-x64";
-    hash = "sha256-vwUk07RKGZlT1wuhBUi6SMWrUNatJg7qqE7YlFwQpyE=";
+    hash = "sha256-G+P8+/kgXI5qrnbI5KC8irLNbBPchLwJ/aUMgxKrbmM=";
   };
   impeccableSkill = pkgs.runCommand "impeccable-skill-with-engine-${impeccableEngineVersion}" {} ''
     cp -r ${impeccableSource} "$out"

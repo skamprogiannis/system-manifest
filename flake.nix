@@ -39,8 +39,8 @@
     };
 
     impeccable = {
-      # Keep skill resources matched to the pinned 0.1.28 engine binary.
-      url = "github:pbakaus/impeccable/80f576894c6157cd895f749565e8755f8406bce2";
+      # Keep skill resources matched to the pinned 0.1.37 engine binary.
+      url = "github:pbakaus/impeccable/4618c769d873a87f3a3df5c82bb90db1a0aeb722";
       flake = false;
     };
 
