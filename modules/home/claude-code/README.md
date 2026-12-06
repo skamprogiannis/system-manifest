@@ -51,7 +51,9 @@ combined result in the main session. The global instructions bound delegation
 as a policy; they do not enforce a hard spawn counter like `codex-auto`.
 
 Use `/agents` for custom roles, `/model` for the main model, and native model
-and effort choices for agent assignments. Agent teams are experimental, use more
+and effort choices for agent assignments. The global instructions route routine assignments
+to Sonnet at low or medium effort and consequential or difficult ones to Opus
+at high; agents never inherit xhigh or max unless asked. Agent teams are experimental, use more
 of the subscription allowance and remain disabled by default. To opt in for a
 specific session:
 
