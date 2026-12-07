@@ -719,6 +719,13 @@ in {
           end
         end
 
+        -- Flat acceleration for the Logitech wireless mouse so cursor distance
+        -- tracks hand distance. Touchpads keep the libinput adaptive default.
+        hl.device({
+          name = "logitech-usb-receiver",
+          accel_profile = "flat",
+        })
+
         require_optional("dms.cursor")
         require_optional("dms.layout")
         require_optional("dms.outputs")
