@@ -15,6 +15,7 @@ and marketing:
 | `svelte-code-writer` | Official Svelte documentation lookup and diagnostic commands for components and Svelte modules. |
 | `cloudflare` | Official product guidance and bundled references for R2, caching, networking, security and other Cloudflare services. |
 | `web-perf` | Browser performance audits, Core Web Vitals, resource loading and source analysis. |
+| `extract-taste` | Measures a website, image, video or app and writes a `taste/<slug>/` canvas of its palette, fonts, type scale and key elements to build from. |
 | `product-marketing` | Shared project marketing context, positioning, audience, brand voice and verified learnings. |
 | `ai-seo` | AI answer-engine visibility checks, citation patterns, extractable content and AI crawler access. |
 | `seo-audit` | Evidence-led technical SEO, crawl and index checks, and prioritized recommendations. |
@@ -34,6 +35,12 @@ optional and is not registered by this skill installation; when it is absent,
 source/network analysis remains available and the agent must distinguish that
 from measured browser metrics. Cloudflare's optional sibling skills are not
 installed; their links point to the pinned upstream revision.
+
+Extract Taste runs its bundled `measure.mjs` with Node and a headless Chromium.
+`CHROME_PATH` still takes precedence; otherwise the packaged, unwrapped Brave
+binary is used so the Home Manager wrapper's forced dark mode and user profile
+do not affect measurements. Its sibling `create-canvas` skill is not installed;
+the link points to the pinned upstream revision.
 
 The six marketing skills come from [Marketing Skills](https://github.com/coreyhaines31/marketingskills).
 The catalog uses a revision- and content-hash-pinned sparse Git checkout in

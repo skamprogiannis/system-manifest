@@ -426,6 +426,19 @@
     install -Dm755 ${impeccableEngine} "$out/scripts/bin/linux-x64/impeccable"
     test "$(IMPECCABLE_LAUNCHER_PROBE=1 "$out/scripts/impeccable" engine-probe)" = "impeccable-engine ${impeccableEngineVersion}"
   '';
+  # measure.mjs only probes FHS and macOS/Windows browser paths. Fall back to the
+  # unwrapped Brave binary: the Home Manager wrapper forces dark mode and the user
+  # profile, which would skew measured colours, and the launcher scripts do not exec,
+  # so killing them would leave Brave holding the DevTools pipes open.
+  extractTasteSkill = pkgs.runCommand "extract-taste-skill" {} ''
+    cp -r ${inputs.ibelick-skills}/skills/extract-taste "$out"
+    chmod -R u+w "$out"
+    substituteInPlace "$out/measure.mjs" \
+      --replace-fail "    process.env.CHROME_PATH," "    process.env.CHROME_PATH, '${pkgs.brave}/opt/brave.com/brave/brave',"
+    # The sibling create-canvas skill is not installed; point at the pinned upstream copy.
+    substituteInPlace "$out/SKILL.md" \
+      --replace-fail "](../create-canvas/SKILL.md)" "](https://github.com/ibelick/skills/blob/${inputs.ibelick-skills.rev}/skills/create-canvas/SKILL.md)"
+  '';
   modernWebGuidance = import ./modern-web-guidance.nix {inherit pkgs;};
   declarativeSkills = [
     (mkSkill "visual-explainer" visualExplainerSkill "Generate visual diagrams and HTML explainers for architecture, plans, diffs, and complex tables.")
@@ -433,6 +446,7 @@
     (mkSkill "browser-automation" "${inputs.pinchtab-src}/plugins/grok/skills/pinchtab" "Control Chrome with PinchTab for web UI testing, scraping, form filling, and browser workflows.")
     (mkSkill "static-analysis" staticAnalysisSkill "Run scanner-backed security analysis with CodeQL, Semgrep, and SARIF interpretation.")
     (mkSkill "impeccable" impeccableSkill "Design, audit, and polish frontend interfaces, layouts, typography, motion, and UX details.")
+    (mkSkill "extract-taste" extractTasteSkill "Turn a visual reference (website, image, video, or app) into a canvas of its taste in real code: palette, fonts, type scale, signature moment, and key elements to build from. Use when asked to extract or study a style, or to build in the style of something.")
     (mkSkill "modern-web-guidance" modernWebGuidance.skill "Consult local web-platform guides when choosing a browser API, native UI primitive, accessibility implementation, or compatibility fallback, or when asked to scan for legacy web patterns.")
     (mkSkill "svelte-core-bestpractices" "${inputs.svelte-skills}/tools/skills/svelte-core-bestpractices" "Apply official Svelte guidance when writing or reviewing components and modules: runes, reactivity, effects, props, events, context, styling, and modern component patterns.")
     (mkSkill "svelte-code-writer" "${inputs.svelte-skills}/tools/skills/svelte-code-writer" "Use the official Svelte CLI for documentation lookup and code analysis whenever creating, editing, or analyzing .svelte components and .svelte.ts or .svelte.js modules.")

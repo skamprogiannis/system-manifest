@@ -64,6 +64,11 @@
       flake = false;
     };
 
+    ibelick-skills = {
+      url = "github:ibelick/skills";
+      flake = false;
+    };
+
     cloudflare-skills = {
       url = "github:cloudflare/skills";
       flake = false;

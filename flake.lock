@@ -206,6 +206,22 @@
         "type": "github"
       }
     },
+    "ibelick-skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796373664,
+        "narHash": "sha256-nEwzXqfZHI5P0/85bzgtXp6S4NlBoGKDRhA4UW3wB1o=",
+        "owner": "ibelick",
+        "repo": "skills",
+        "rev": "aa3806d9817883d1c9d7a0a31d14d22d2da06571",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ibelick",
+        "repo": "skills",
+        "type": "github"
+      }
+    },
     "impeccable": {
       "flake": false,
       "locked": {
@@ -335,6 +351,7 @@
         "dms": "dms",
         "dux-files": "dux-files",
         "home-manager": "home-manager",
+        "ibelick-skills": "ibelick-skills",
         "impeccable": "impeccable",
         "janestreet-skills": "janestreet-skills",
         "mattpocock-skills": "mattpocock-skills",
