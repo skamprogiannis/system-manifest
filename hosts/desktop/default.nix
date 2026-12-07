@@ -157,6 +157,12 @@
     remotePlay.openFirewall = true; # Open ports for Steam Remote Play
     dedicatedServer.openFirewall = true; # Open ports for Source Dedicated Server
   };
+  # Udev rules and Solaar for Logitech Unifying/Lightspeed receivers, so the
+  # mouse's onboard DPI and polling rate can be read and set without root.
+  hardware.logitech.wireless = {
+    enable = true;
+    enableGraphical = true;
+  };
   programs.gamescope.enable = true;
   programs.gamemode.enable = true;
 }
