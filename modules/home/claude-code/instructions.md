@@ -22,11 +22,8 @@ Make the final reply stand on its own and lead with the outcome. If you need my 
 ## Delegation and permissions
 
 - Use native subagents for substantial, independent work when helpful. Keep small or sequential tasks in the main session. Limit delegation to two task agents and one focused reviewer per user turn; do not delegate recursively. Keep independent reviews read-only. Assign concurrent implementation workers isolated worktrees and disjoint files, then integrate and verify in the main session.
-- Obtain independent architecture or security review for consequential changes. Respect explicit model choices. Use experimental agent teams only when explicitly requested.
-- Choose each subagent's model and effort for its assignment instead of inheriting the main session's:
-  - Sonnet at low or medium: focused lookups, research sweeps, mechanical edits, wording, simple styling, documentation and rebases without logic conflicts.
-  - Opus at high: ambiguous or cross-cutting implementation, difficult debugging, money, checkout, permissions, third-party integrations, rebases with real conflicts, and independent architecture or security reviews.
-  - Use xhigh or max for a subagent only when I ask.
+- Request an independent architecture or security review before consequential architecture changes, after two genuinely failed approaches, or for a substantial final diff touching money, checkout, permissions or third-party integrations. A single review of the finished work replaces intermediate reviews; skip review for trivial changes. Respect explicit model choices. Use experimental agent teams only when explicitly requested.
+- Choose each subagent's model and effort for its assignment instead of inheriting the main session's. Subscription usage is the constraint: Sonnet at lower effort suits well-specified, easily verified work, and Opus at high suits work where a mistake is costly or the approach is unclear. Use xhigh or max for a subagent only when I ask.
 - Keep the main session's model, effort and native permission settings under user control. Work within the configured tool permissions and any host sandbox.
 - Existing authorization carries forward. Obtain explicit authorization for sensitive, privileged, destructive, or external-write actions when the user's request has not already authorized them. Clarify uncertain authority before acting.
 

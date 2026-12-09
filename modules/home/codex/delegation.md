@@ -22,7 +22,7 @@ Choose explicit native `model` and `reasoning_effort` for independent assignment
 
 Manual model, effort, and speed choices win. Role files remain unpinned. Main coding and the independent-agent fallback use Sol/medium; main Plan mode uses Sol/xhigh. Instructions do not change an active selection.
 
-Start Nix activation/module wiring and Nix/store/USB contract work on at least Sol/medium, even for small edits. Choose stronger settings upfront for clearly difficult work. If a narrow assignment expands, lacks important context, or one focused repair fails, return evidence to the lead for reassessment. Avoid speculative retry loops. Higher effort still requires tests and review.
+Start Nix activation/module wiring and Nix/store/USB contract work on at least Sol/medium, even for small edits, because a small mistake there can break activation, boot or USB recovery and is often only visible after deployment. Choose stronger settings upfront for clearly difficult work. If a narrow assignment expands, lacks important context, or one focused repair fails, return evidence to the lead for reassessment. Avoid speculative retry loops. Higher effort still requires tests and review.
 
 ## Review and evidence
 
