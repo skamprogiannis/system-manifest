@@ -52,7 +52,7 @@ Deployment is manual. `nix flake check` validates configured host and support ch
 | `codex-auto` | Start a local Codex session with bounded delegation and the workspace sidebar disabled |
 | `codex-auto status` | Inspect native workflow ownership and local delegation limits (offline) |
 | `agy` | Launch the official Antigravity CLI; authenticate interactively with a Google account |
-| `opencode` | Launch the OpenCode CLI with the shared agent skills |
+| `opencode` | Launch the OpenCode CLI with the shared agent skills and MCP servers (Context7, Etsy, Linear, Google Workspace) |
 | `claude` | Launch Claude Code with the shared agent skills and MCP servers |
 | `wallpaper-sync status --json` | Inspect desktop wallpaper synchronization |
 | `nixos-usb-store-status` | Inspect USB store mode and host-partition fallback diagnostics |

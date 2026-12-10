@@ -70,10 +70,35 @@
   openCodeOnAllHosts = builtins.all (host: let
     hostHome = ctx.homeConfig host;
     openCode = hostHome.programs.opencode;
+    servers = openCode.settings.mcp.servers;
+    sharedNames = ["context7" "etsy" "linear" "google-workspace"];
+    gw = servers."google-workspace" or {};
+    googleWorkspaceCommand = gw.command or [];
+    googleWorkspaceEnv = gw.environment or {};
   in
     openCode.enable
     && builtins.elem openCode.package hostHome.home.packages
-    && hostHome.xdg.configFile."opencode/AGENTS.md".source == ../modules/home/opencode/instructions.md)
+    && toString hostHome.xdg.configFile."opencode/AGENTS.md".source == toString ../modules/home/opencode/instructions.md
+    && (builtins.sort builtins.lessThan (builtins.attrNames servers)) == (builtins.sort builtins.lessThan sharedNames)
+    && servers.context7.type == "local"
+    && servers.etsy == {type = "remote"; url = "https://mcp.api.etsycloud.com/mcp";}
+    && servers.linear == {type = "remote"; url = "https://mcp.linear.app/mcp";}
+    && gw.type == "local"
+    && builtins.any (lib.hasSuffix "/uvx") googleWorkspaceCommand
+    && builtins.elem "--tool-tier" googleWorkspaceCommand
+    && builtins.elem "core" googleWorkspaceCommand
+    && builtins.elem "--tools" googleWorkspaceCommand
+    && builtins.elem "gmail" googleWorkspaceCommand
+    && builtins.elem "drive" googleWorkspaceCommand
+    && builtins.elem "calendar" googleWorkspaceCommand
+    && builtins.elem "docs" googleWorkspaceCommand
+    && builtins.elem "sheets" googleWorkspaceCommand
+    && builtins.elem "slides" googleWorkspaceCommand
+    && builtins.elem "tasks" googleWorkspaceCommand
+    && builtins.elem "contacts" googleWorkspaceCommand
+    && builtins.elem "--read-only" googleWorkspaceCommand
+    && googleWorkspaceEnv.MCP_ENABLE_OAUTH21 == "true"
+    && googleWorkspaceEnv.GOOGLE_CLIENT_SECRET_PATH == "~/.config/workspace-mcp/client_secret.json")
   ctx.registry.host;
   wallpaperToolsOnAllHosts = builtins.all (host: let
     system = ctx.self.nixosConfigurations.${host}.config;
