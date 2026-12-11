@@ -51,7 +51,15 @@
     };
   };
 
-  mcpServers = sharedServers // { "google-workspace" = googleWorkspaceServer; };
+  mcpServers =
+    sharedServers
+    // {
+      # The shared context7 wrapper shells out to npx, which revalidates the npm
+      # registry on every start. Prefer the warm cache so a stalled network
+      # cannot push startup past the MCP startup timeout.
+      context7 = sharedServers.context7 // {environment.npm_config_prefer_offline = "true";};
+      "google-workspace" = googleWorkspaceServer;
+    };
 in {
   programs.opencode = {
     enable = true;
