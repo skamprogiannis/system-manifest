@@ -71,16 +71,23 @@
     hostHome = ctx.homeConfig host;
     openCode = hostHome.programs.opencode;
     servers = openCode.settings.mcp.servers;
-    sharedNames = ["context7" "etsy" "linear" "google-workspace"];
+    sharedNames = ["context7" "etsy" "linear" "google-workspace" "ms365_vera"];
     gw = servers."google-workspace" or {};
     googleWorkspaceCommand = gw.command or [];
     googleWorkspaceEnv = gw.environment or {};
+    ms365 = servers.ms365_vera or {};
+    ms365Command = ms365.command or [];
+    ms365Env = ms365.environment or {};
   in
     openCode.enable
     && builtins.elem openCode.package hostHome.home.packages
     && toString hostHome.xdg.configFile."opencode/AGENTS.md".source == toString ../modules/home/opencode/instructions.md
     && (builtins.sort builtins.lessThan (builtins.attrNames servers)) == (builtins.sort builtins.lessThan sharedNames)
     && servers.context7.type == "local"
+    && ms365.type == "local"
+    && builtins.elem "--read-only" ms365Command
+    && builtins.elem "@softeria/ms-365-mcp-server@0.126.0" ms365Command
+    && ms365Env.MS365_MCP_REDACT_PII == "true"
     && servers.etsy == {type = "remote"; url = "https://mcp.api.etsycloud.com/mcp";}
     && servers.linear == {type = "remote"; url = "https://mcp.linear.app/mcp";}
     && gw.type == "local"

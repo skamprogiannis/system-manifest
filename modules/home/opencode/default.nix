@@ -51,6 +51,34 @@
     };
   };
 
+  # Microsoft 365 (Vera) through the pinned Softeteria server, read-only with a
+  # narrowed tool list. It reuses the antigravity token and account state, so
+  # one sign-in serves both clients. Like context7, npx revalidates the npm
+  # registry on every start, so prefer the warm cache.
+  ms365VeraServer = {
+    type = "local";
+    command = [
+      "${pkgs.nodejs}/bin/npx"
+      "-y"
+      "@softeria/ms-365-mcp-server@0.126.0"
+      "--read-only"
+      "--allowed-scopes"
+      "User.Read Mail.Read"
+      "--expected-username"
+      "Vera_Bogiari@hotmail.gr"
+      "--enabled-tools"
+      "^(get-current-user|list-mail-folders|list-mail-messages|get-mail-message|get-mail-message-mime)$"
+    ];
+    environment = {
+      MS365_MCP_TENANT_ID = "consumers";
+      MS365_MCP_EXPECTED_USERNAME = "Vera_Bogiari@hotmail.gr";
+      MS365_MCP_TOKEN_CACHE_PATH = "/home/stefan/.config/ms365-mcp-vera/token-cache.json";
+      MS365_MCP_SELECTED_ACCOUNT_PATH = "/home/stefan/.config/ms365-mcp-vera/selected-account.json";
+      MS365_MCP_REDACT_PII = "true";
+      npm_config_prefer_offline = "true";
+    };
+  };
+
   mcpServers =
     sharedServers
     // {
@@ -59,6 +87,7 @@
       # cannot push startup past the MCP startup timeout.
       context7 = sharedServers.context7 // {environment.npm_config_prefer_offline = "true";};
       "google-workspace" = googleWorkspaceServer;
+      "ms365_vera" = ms365VeraServer;
     };
 in {
   programs.opencode = {
