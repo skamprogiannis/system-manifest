@@ -267,6 +267,85 @@
 
     "''${hyprctl[@]}" --quiet eval "$expression"
   '';
+  # Dota 2 is an XWayland client, so it sees the XKB keysym for Caps Lock.
+  # The declarative caps:escape_shifted_capslock option turns that into Escape
+  # everywhere. While the dota2 window is focused this service drops the caps
+  # option so the game receives a real Caps Lock key, and restores the
+  # declarative option on blur or exit.
+  hyprlandDotaCaps = pkgs.writeShellScript "hyprland-dota-caps" ''
+    set -uo pipefail
+
+    normal_options="grp:win_space_toggle,caps:escape_shifted_capslock"
+    dota_options="grp:win_space_toggle"
+    dota_class="dota2"
+    state="normal"
+    hyprctl=(${hyprland-pkg}/bin/hyprctl)
+    socket=""
+
+    resolve_hyprctl() {
+      hyprctl=(${hyprland-pkg}/bin/hyprctl)
+      local instance="''${HYPRLAND_INSTANCE_SIGNATURE:-}"
+      if [ -z "$instance" ]; then
+        instance="$(${hyprland-pkg}/bin/hyprctl -j instances 2>/dev/null \
+          | ${pkgs.jq}/bin/jq -er 'sort_by(.time) | last | .instance' 2>/dev/null)" || return 1
+        hyprctl+=(--instance "$instance")
+      fi
+      socket="''${XDG_RUNTIME_DIR:-/run/user/$UID}/hypr/$instance/.socket2.sock"
+    }
+
+    apply_options() {
+      "''${hyprctl[@]}" --quiet eval "hl.config({ input = { kb_options = '$1' } })" >/dev/null 2>&1
+    }
+
+    restore_normal() {
+      if [ "$state" = "dota" ]; then
+        apply_options "$normal_options" && state="normal"
+      fi
+    }
+
+    sync_focus() {
+      local class desired
+      class="$("''${hyprctl[@]}" -j activewindow 2>/dev/null \
+        | ${pkgs.jq}/bin/jq -r '.class // empty' 2>/dev/null)" || class=""
+      if [ "$class" = "$dota_class" ]; then
+        desired="dota"
+      else
+        desired="normal"
+      fi
+      [ "$desired" = "$state" ] && return 0
+      if [ "$desired" = "dota" ]; then
+        apply_options "$dota_options" && state="dota"
+      else
+        apply_options "$normal_options" && state="normal"
+      fi
+    }
+
+    cleanup() {
+      trap - EXIT TERM INT
+      restore_normal
+      exit 0
+    }
+    trap cleanup EXIT TERM INT
+
+    while true; do
+      resolve_hyprctl || { sleep 1; continue; }
+      [ -S "$socket" ] || { sleep 1; continue; }
+
+      # Querying current focus on each event (instead of trusting the event
+      # payload) keeps the toggle correct when events are delivered late.
+      sync_focus
+
+      while IFS= read -r event; do
+        case "$event" in
+          activewindow\>\>*|activewindowv2\>\>*) sync_focus ;;
+        esac
+      done < <(${pkgs.socat}/bin/socat -u UNIX-CONNECT:"$socket" - 2>/dev/null)
+
+      # The event socket closed (Hyprland restarting): restore, then reconnect.
+      restore_normal
+      sleep 1
+    done
+  '';
   dmsBlurNamespaces = lib.concatStringsSep "|" glass.dms.blurNamespaces;
 in {
   config = {
@@ -324,6 +403,23 @@ in {
         # Watch the directory because DMS/skwd publish colors.json atomically via rename.
         PathChanged = ["%h/.cache/DankMaterialShell" "%h/.local/state/DankMaterialShell/session.json"];
         Unit = "hyprland-dms-border-sync.service";
+      };
+      Install = {
+        WantedBy = ["hyprland-session.target"];
+      };
+    };
+
+    systemd.user.services.hyprland-dota-caps = {
+      Unit = {
+        Description = "Give Dota 2 a real Caps Lock key while it is focused";
+        After = ["hyprland-session.target"];
+        PartOf = ["hyprland-session.target"];
+      };
+      Service = {
+        Type = "simple";
+        ExecStart = "${hyprlandDotaCaps}";
+        Restart = "on-failure";
+        RestartSec = "2";
       };
       Install = {
         WantedBy = ["hyprland-session.target"];
