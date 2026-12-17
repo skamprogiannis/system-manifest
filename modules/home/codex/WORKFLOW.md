@@ -130,7 +130,7 @@ compatibility from an account-routing failure.
 Home Manager enables `/voice` through `features.realtime_conversation` and sets
 `realtime.voice = "vale"` in the writable Codex configuration. Codex 0.174.0
 retains this as an input-only legacy preference and omits it from its public
-schema and `config/read` response ([source](https://github.com/openai/codex/blob/rust-v0.174.0/codex-rs/config/src/config_toml.rs#L637-L647)).
+schema and `config/read` response ([source](https://github.com/openai/codex/blob/rust-v0.178.0/codex-rs/config/src/config_toml.rs#L710-L712)).
 Audio device preferences continue to follow the local setup.
 
 The upstream Linux voice helper embeds ALSA and expects `/usr/share/alsa` plus

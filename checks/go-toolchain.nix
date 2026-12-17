@@ -7,7 +7,7 @@ in {
       nativeBuildInputs = [go ctx.pkgs.stdenv.cc];
     } ''
       export GOCACHE="$TMPDIR/go-cache" GOTOOLCHAIN=local
-      test "$(go env GOVERSION)" = go1.27.4
+      test "$(go env GOVERSION)" = go1.27.5
       cat > main.go <<'GO'
       package main
       /* int answer(void) { return 42; } */

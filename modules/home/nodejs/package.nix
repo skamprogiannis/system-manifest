@@ -7,10 +7,10 @@
   # Projects pin npm 12 through engines; nixpkgs Node 24 still bundles npm 11.
   npm = stdenvNoCC.mkDerivation {
     pname = "npm";
-    version = "12.0.2";
+    version = "12.2.3";
     src = fetchurl {
-      url = "https://registry.npmjs.org/npm/-/npm-12.0.2.tgz";
-      hash = "sha512-uIXokLlBj6FpNUTQX1PmT5pz7BlIN9QlixX+zdaSNHsd0qUXsbDLr50xzY6Sw7cJVr0uzHKDOle0swmPW/p5Qw==";
+      url = "https://registry.npmjs.org/npm/-/npm-12.2.3.tgz";
+      hash = "sha256-+gcR3VE/oThrutOWKiksuBNGHLV97fB9brfv523/6Jc=";
     };
     dontBuild = true;
     installPhase = ''

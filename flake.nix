@@ -39,8 +39,8 @@
     };
 
     impeccable = {
-      # Keep skill resources matched to the pinned 0.1.37 engine binary.
-      url = "github:pbakaus/impeccable/4618c769d873a87f3a3df5c82bb90db1a0aeb722";
+      # Keep skill resources matched to the pinned 0.1.53 engine binary.
+      url = "github:pbakaus/impeccable/a298c522abcf1b4640b05982050d46b808d155df";
       flake = false;
     };
 
@@ -50,7 +50,7 @@
     };
 
     janestreet-skills = {
-      url = "github:janestreet/agent_skills/7c6715c29548a3b39d4a9545c698ee4fd17a7213";
+      url = "github:janestreet/agent_skills/45a7e47ad18b692e0df94df5619bc38b482f3d51";
       flake = false;
     };
 
@@ -80,7 +80,7 @@
     };
 
     dux-files = {
-      url = "github:duxlabs-dev/dux-files/v2.0.0";
+      url = "github:duxlabs-dev/dux-files/v2.1.2";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

@@ -14,12 +14,12 @@
   };
   md-render = editorPkgs.vimUtils.buildVimPlugin {
     pname = "md-render.nvim";
-    version = "2026-10-08";
+    version = "2026-12-07";
     src = editorPkgs.fetchFromGitHub {
       owner = "delphinus";
       repo = "md-render.nvim";
-      rev = "39c731abe5bf4cfa69c754968a7228299dcbdc69";
-      hash = "sha256-TesNbPcOJn0sc/BiCygYa0wT/2VyeVHqx4wuKNIjc44=";
+      rev = "5b7097e7c689636f7b4e135ab1120f6f7e529282";
+      hash = "sha256-MojjE866zcc4raqeYHrFgL4ztkdbPexSOjs5h07IK54=";
     };
   };
 in {

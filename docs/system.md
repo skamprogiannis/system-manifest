@@ -37,7 +37,7 @@ Hyprland, its portal, and stable Ghostty use system Nixpkgs packages. Ghostty sh
 | `spicetify-nix` | `github:Gerg-L/spicetify-nix` | Declarative Spicetify wrapper for the themed Spotify GUI |
 | `skwd-wall` | `github:liixini/skwd-wall/nix` | skwd-wall v2 wallpaper selector/engine, daemon, and semantic model suite |
 | `visual-explainer` | `github:nicobailon/visual-explainer` | HTML visualization generator for architecture diagrams and code explanations |
-| `impeccable` | `github:pbakaus/impeccable` (pinned revision) | Frontend design skill bundle kept with its pinned 0.1.37 engine for offline typography, color, layout, and motion tools |
+| `impeccable` | `github:pbakaus/impeccable` (pinned revision) | Frontend design skill bundle kept with its pinned 0.1.53 engine for offline typography, color, layout, and motion tools |
 | `ibelick-skills` | `github:ibelick/skills` | Source of the `extract-taste` skill, which measures a visual reference with headless Brave and writes a taste canvas |
 | `mattpocock-skills` | `github:mattpocock/skills` | Engineering skills used here for diagnosis, grilling, domain and module design, review, TDD, and prototyping |
 | `trailofbits-skills` | `github:trailofbits/skills` | Security and analysis skill marketplace used here as the upstream source for the compact `static-analysis` skill |
@@ -175,8 +175,8 @@ Wallpaper integration is split between the upstream skwd-wall v2 service and DMS
 
 ## Go toolchain
 
-All hosts use the shared Go 1.27.4 package override under `modules/home/go/`. The override retains Nixpkgs' Go 1.27 patches without changing the default Go dependency of unrelated applications.
+All hosts use the shared Go 1.27.5 package override under `modules/home/go/`. The override retains Nixpkgs' Go 1.27 patches without changing the default Go dependency of unrelated applications.
 
-On a running USB that cannot be rebuilt, install the checksum-verified upstream Linux AMD64 SDK under `~/.local/share/go/1.27.4/go`. Keep the `go` launcher and `gofmt` link under `~/.local/bin`; the launcher defaults unset `CC`/`CXX` to `cc`/`c++` for the installed compiler wrappers. Respect explicit compiler choices and let the SDK infer GOROOT. This user installation persists outside host-scratch caches.
+On a running USB that cannot be rebuilt, install the checksum-verified upstream Linux AMD64 SDK under `~/.local/share/go/1.27.5/go`. Keep the `go` launcher and `gofmt` link under `~/.local/bin`; the launcher defaults unset `CC`/`CXX` to `cc`/`c++` for the installed compiler wrappers. Respect explicit compiler choices and let the SDK infer GOROOT. This user installation persists outside host-scratch caches.
 
 After a future declarative activation provides the same or newer Go, remove only these owned launcher links so they no longer shadow managed upgrades. Confirm `command -v go`, `go version`, formatting and a CGO build. No NixOS or USB activation is needed for the standalone SDK.

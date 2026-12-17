@@ -1,10 +1,10 @@
 {pkgs}: let
   package = pkgs.stdenvNoCC.mkDerivation rec {
     pname = "modern-web-guidance";
-    version = "1.0.1";
+    version = "1.0.5";
     src = pkgs.fetchurl {
       url = "https://registry.npmjs.org/modern-web-guidance/-/modern-web-guidance-${version}.tgz";
-      hash = "sha512-5ztUh5F1p2PewnSkA6EhsGUXqomaZY9qe6iWJCU4JbIQxHTky7s5lMJcPE4EbD1uhbQZIhl0HROH0+s6fIiGzg==";
+      hash = "sha256-0KoZTQdCrFZJo3St70J/BaLPrCkPgB6dToyEyt9Tp1Q=";
     };
     nativeBuildInputs = [pkgs.makeWrapper pkgs.python3];
     dontBuild = true;

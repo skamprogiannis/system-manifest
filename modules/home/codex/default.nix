@@ -25,7 +25,7 @@
     version = codexVersion;
     src = pkgs.fetchurl {
       url = "https://github.com/openai/codex/releases/download/rust-v${codexVersion}/codex-package-x86_64-unknown-linux-musl.tar.gz";
-      hash = "sha256-w1TQhxRSFUnxt/aN4AwezqsWcu9iH0IegDugVqelEBM=";
+      hash = "sha256-STYm1hi6SGyTItJz9HXSirVdRTAcSCfxSLcCo5N3qE0=";
     };
     dontUnpack = true;
     nativeBuildInputs = [pkgs.patchelf pkgs.python3];
@@ -126,8 +126,8 @@
   # Fetch only the selected skills and their bundled references, not the tool registry or installers.
   marketingSkillsSource = pkgs.fetchgit {
     url = "https://github.com/coreyhaines31/marketingskills.git";
-    rev = "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64";
-    hash = "sha256-ALG4lZD9ubCzfyqzYHE/i2MH9/pDwsOC0yHCNhnQ7cs=";
+    rev = "913b9028f33948979784d5fe012f604d42eb9b7c";
+    hash = "sha256-Le1QCu+vYwdlagKSuUc6gUw95lf0Ck7FL275GSsEY6c=";
     fetchSubmodules = false;
     nonConeMode = true;
     sparseCheckout = ["/LICENSE"] ++ map (name: "/skills/${name}/") (builtins.attrNames marketingSkillDescriptions);
@@ -418,7 +418,7 @@
   impeccableEngineVersion = lib.strings.trim (builtins.readFile "${impeccableSource}/scripts/VERSION");
   impeccableEngine = pkgs.fetchurl {
     url = "https://github.com/pbakaus/impeccable/releases/download/engine-v${impeccableEngineVersion}/impeccable-linux-x64";
-    hash = "sha256-G+P8+/kgXI5qrnbI5KC8irLNbBPchLwJ/aUMgxKrbmM=";
+    hash = "sha256-FsbpAbLP5yui/d3UIt6oOV5SPNNzhxDkAWdSxxUrIkA=";
   };
   impeccableSkill = pkgs.runCommand "impeccable-skill-with-engine-${impeccableEngineVersion}" {} ''
     cp -r ${impeccableSource} "$out"
@@ -435,9 +435,9 @@
     chmod -R u+w "$out"
     substituteInPlace "$out/measure.mjs" \
       --replace-fail "    process.env.CHROME_PATH," "    process.env.CHROME_PATH, '${pkgs.brave}/opt/brave.com/brave/brave',"
-    # The sibling create-canvas skill is not installed; point at the pinned upstream copy.
+    # The sibling refine-taste skill is not installed; point at the pinned upstream copy.
     substituteInPlace "$out/SKILL.md" \
-      --replace-fail "](../create-canvas/SKILL.md)" "](https://github.com/ibelick/skills/blob/${inputs.ibelick-skills.rev}/skills/create-canvas/SKILL.md)"
+      --replace-fail "](../refine-taste/SKILL.md)" "](https://github.com/ibelick/skills/blob/${inputs.ibelick-skills.rev}/skills/refine-taste/SKILL.md)"
   '';
   modernWebGuidance = import ./modern-web-guidance.nix {inherit pkgs;};
   declarativeSkills = [
@@ -569,7 +569,7 @@ in {
     pinchtab
     modernWebGuidance.package
     pkgs.python3Packages."sarif-tools"
-    (import ./semgrep.nix {inherit pkgs;})
+    pkgs.semgrep
   ];
 
   home.sessionVariables = {
