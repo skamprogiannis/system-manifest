@@ -35,7 +35,6 @@
     update-usb = "update-usb";
   };
   desktopHomeFiles = self.nixosConfigurations.desktop.config.home-manager.users.stefan.home.file;
-  desktopNvidiaDriverVersion = self.nixosConfigurations.desktop.config.hardware.nvidia.package.version;
   desktopGpuScreenRecorderPackage = self.nixosConfigurations.desktop.config.programs.gpu-screen-recorder.package;
   desktopGpuScreenRecorderGtkPackage = homePackage "desktop" "gpu-screen-recorder-gtk";
   desktopDuxFilesPackage = (homeConfig "desktop").programs.dux-files.package;

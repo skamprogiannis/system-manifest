@@ -39,7 +39,7 @@ in
                 ("return Paths.getAppName(appId, desktopEntry(appId));", "return gameTitle(appId) || Paths.getAppName(appId, desktopEntry(appId));"),
             ],
             root / "Modules/DDash/WellbeingTab.qml": [
-                ("        chart.showCurrentWeek();", "        WellbeingService.refreshGameTitles();\n        chart.showCurrentWeek();"),
+                ("        chart.showToday();", "        WellbeingService.refreshGameTitles();\n        chart.showToday();"),
             ],
         }
 

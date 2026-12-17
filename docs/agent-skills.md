@@ -39,7 +39,7 @@ installed; their links point to the pinned upstream revision.
 Extract Taste runs its bundled `measure.mjs` with Node and a headless Chromium.
 `CHROME_PATH` still takes precedence; otherwise the packaged, unwrapped Brave
 binary is used so the Home Manager wrapper's forced dark mode and user profile
-do not affect measurements. Its sibling `create-canvas` skill is not installed;
+do not affect measurements. Its sibling `refine-taste` skill is not installed;
 the link points to the pinned upstream revision.
 
 The six marketing skills come from [Marketing Skills](https://github.com/coreyhaines31/marketingskills).

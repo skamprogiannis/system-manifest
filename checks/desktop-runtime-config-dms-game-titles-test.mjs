@@ -54,5 +54,5 @@ assert.equal(context.steamTitlesProcess.running, true);
 assert.match(service, /Component.onCompleted: \{\s*refreshGameTitles\(\);/);
 assert.match(service, /onStreamFinished: root.acceptGameTitles\(text\)/);
 assert.match(service, /command: \["\/nix\/store\/[^"\n]+-dms-steam-titles"\]/);
-assert.match(read("Modules/DDash/WellbeingTab.qml"), /WellbeingService.refreshGameTitles\(\);\s*chart.showCurrentWeek\(\);/);
+assert.match(read("Modules/DDash/WellbeingTab.qml"), /WellbeingService.refreshGameTitles\(\);\s*chart.showToday\(\);/);
 console.log("DMS game title resolution passed");

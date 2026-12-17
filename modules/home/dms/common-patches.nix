@@ -1,32 +1,4 @@
 {}: let
-  appSearchService = ''
-    root / "Services/AppSearchService.qml": [
-        (
-            '                comment: "dms",\n                action: "ipc:processlist",',
-            '                comment: "Inspect processes and live system usage",\n                action: "ipc:processlist",',
-        ),
-        (
-            '                comment: "dms",\n                action: "ipc:color-picker",',
-            '                comment: "Sample colors from anywhere on screen",\n                action: "ipc:color-picker",',
-        ),
-    ],
-  '';
-
-  laptopBatteryVisibility = ''
-    root / "Modules/SurfaceWidgets/SurfaceWidgetHost.qml": [
-        (
-            '            "cpuUsage": dgopAvailable,',
-            '            "battery": BatteryService.batteryAvailable,\n            "cpuUsage": dgopAvailable,',
-        ),
-    ],
-    root / "Modules/SurfaceWidgets/SurfaceWidgetFactory.qml": [
-        (
-            '            "cpuUsage": DgopService.dgopAvailable,',
-            '            "battery": BatteryService.batteryAvailable,\n            "cpuUsage": DgopService.dgopAvailable,',
-        ),
-    ],
-  '';
-
   commonLists = ''
     root / "Common/settings/Lists.qml": [
         (
@@ -69,21 +41,12 @@
     ],
   '';
 
-  niriScreenshotDirectory = ''
-    root / "Services/NiriService.qml": [
-        (
-            'readonly property string screenshotsDir: Paths.strip(StandardPaths.writableLocation(StandardPaths.PicturesLocation)) + "/Screenshots"',
-            'readonly property string screenshotsDir: Paths.strip(StandardPaths.writableLocation(StandardPaths.PicturesLocation)) + "/screenshots"',
-        ),
-    ],
-  '';
-
   # Main-only bars may follow the focused output; popup geometry stays on parentScreen.
   focusedAppFollowFocus = ''
     root / "Common/settings/BarWidgetDefaults.js": [
         (
-            "    focusedWindow: {\n        focusedWindowCompactMode: false,",
-            "    focusedWindow: {\n        focusedWindowFollowFocus: false,\n        focusedWindowCompactMode: false,",
+            "        focusedWindowSize: 1\n    },",
+            "        focusedWindowSize: 1,\n        focusedWindowFollowFocus: false\n    },"
         ),
     ],
     root / "Modules/DBar/Widgets/FocusedApp.qml": [
@@ -130,7 +93,7 @@
     ],
     root / "Modals/Common/DModalHost.qml": [
         ("border.color: root.frameOwnsConnectedChrome ? Theme.withAlpha(BlurService.borderColor, 0) : BlurService.borderColor", "border.color: root.frameOwnsConnectedChrome ? Theme.withAlpha(BlurService.borderColor, 0) : (BlurService.enabled ? BlurService.borderColor : Theme.outlineMedium)"),
-        ("border.width: root.frameOwnsConnectedChrome ? 0 : BlurService.borderWidth", "border.width: root.frameOwnsConnectedChrome ? 0 : (BlurService.enabled ? BlurService.borderWidth : 1)"),
+        ("border.width: root.frameOwnsConnectedChrome || !root.showSurface ? 0 : BlurService.borderWidth", "border.width: root.frameOwnsConnectedChrome || !root.showSurface ? 0 : (BlurService.enabled ? BlurService.borderWidth : 1)"),
     ],
     root / "Modals/DLauncherV2/DLauncherV2ModalHost.qml": [
         ("                    borderColor: root.borderColor", "                    borderColor: BlurService.enabled ? BlurService.borderColor : root.borderColor"),
@@ -139,10 +102,7 @@
         ("                    border.width: BlurService.borderWidth", "                    border.width: BlurService.enabled ? BlurService.borderWidth : root.borderWidth"),
         ("                    color: \"transparent\"\n                    border.color:", "                    color: \"transparent\"\n                    antialiasing: true\n                    border.color:"),
     ],
-    ${laptopBatteryVisibility}
-    ${appSearchService}
     ${wallpaperCyclingExternalSet}
-    ${niriScreenshotDirectory}
     ${focusedAppFollowFocus}
     root / "Modules/Notifications/Popup/NotificationPopup.qml": [
       ${notificationPopupBorderFallback}
@@ -174,23 +134,19 @@ in {
     root / "DCommon/Widgets/CachingImage.qml": [
         ("import QtQuick\n", "import QtQuick\nimport Quickshell\n"),
         ("                if (!root._cacheTarget)", "                if (!root._cacheTarget || Quickshell.env(\"QT_QUICK_BACKEND\") === \"software\")"),
-        ("        _cacheTarget = `''${Paths.stringify(Paths.imagecache)}/''${cacheName}`;", "        if (Quickshell.env(\"QT_QUICK_BACKEND\") === \"software\") {\n            staticImg.sourceSize = Qt.size(maxCacheSize, maxCacheSize);\n            staticImg.source = encoded;\n            return;\n        }\n        _cacheTarget = `''${Paths.stringify(Paths.imagecache)}/''${cacheName}`;"),
+        ("        _cacheTarget = `''${Paths.stringify(Paths.imagecache)}/''${fileName}`;", "        if (Quickshell.env(\"QT_QUICK_BACKEND\") === \"software\") {\n            staticImg.sourceSize = Qt.size(maxCacheSize, maxCacheSize);\n            staticImg.source = encoded;\n            return;\n        }\n        _cacheTarget = `''${Paths.stringify(Paths.imagecache)}/''${fileName}`;"),
     ],
     root / "Modules/DBar/BarSurface.qml": [
         ("import QtQuick.Shapes", "import QtQuick.Shapes\nimport Quickshell"),
         ("preferredRendererType: Shape.CurveRenderer", "preferredRendererType: Quickshell.env(\"QT_QUICK_BACKEND\") === \"software\" ? Shape.SoftwareRenderer : Shape.CurveRenderer"),
     ],
     root / "Modules/Settings/WallpaperColorsTab.qml": [
-        ("    function openBrowser() {\n        wallpaperBrowserLoader.active = true;\n        if (wallpaperBrowserLoader.item)\n            wallpaperBrowserLoader.item.open();\n    }", "    function openBrowser() {\n        Quickshell.execDetached([\"skwd-wall-v2\"]);\n    }"),
-        ("    function applyWallpaper(path) {\n        if (perMonitor) {\n            SessionData.setMonitorWallpaper(selectedScreen, path);\n            SessionData.setMonitorCyclingFolderPath(selectedScreen, \"\");\n            return;\n        }\n        SessionData.setWallpaper(path);\n        SessionData.wallpaperCyclingFolderPath = \"\";\n        SessionData.saveSettings();\n    }", "    function applyWallpaper(path) {\n        Quickshell.execDetached([\"skwd-wall-v2\"]);\n    }"),
+        ("    function openBrowser() {\n        wallpaperBrowserLoader.active = true;\n        (wallpaperBrowserLoader.item as FileBrowserModal)?.open();\n    }", "    function openBrowser() {\n        Quickshell.execDetached([\"skwd-wall-v2\"]);\n    }"),
+        ("    function applyWallpaper(path) {\n        SessionData.applyWallpaperPick(selectedScreen, path);\n    }", "    function applyWallpaper(path) {\n        Quickshell.execDetached([\"skwd-wall-v2\"]);\n    }"),
         ("    function pickColor() {\n        const picker = PopoutService.colorPickerModal;\n        if (!picker)\n            return;\n        picker.selectedColor = currentWallpaper.startsWith(\"#\") ? currentWallpaper : Theme.primary;\n        picker.pickerTitle = I18n.tr(\"Choose Wallpaper Color\", \"wallpaper color picker title\");\n        picker.onColorSelectedCallback = function (color) {\n            root.applyWallpaper(color.toString());\n        };\n        picker.show();\n    }", "    function pickColor() {\n        Quickshell.execDetached([\"skwd-wall-v2\"]);\n    }"),
         ("    function clearWallpaper() {\n        SessionData.setMaterialWallpaper(materialTarget, materialEntry);\n    }", "    function clearWallpaper() {\n        Quickshell.execDetached([\"skwd-wall-v2\"]);\n    }"),
         ("    function installLayout(layout, fallbackName) {\n        const id = SessionData.addMaterialWallpaperProfile(layout, fallbackName);\n        if (!id) {\n            ToastService.showError(I18n.tr(\"Invalid wallpaper layout\", \"material wallpaper import error\"));\n            return;\n        }\n        SessionData.setMaterialWallpaperPreset(materialTarget, id);\n    }", "    function installLayout(layout, fallbackName) {\n        Quickshell.execDetached([\"skwd-wall-v2\"]);\n    }"),
-        ("    function selectSeed(seed) {\n        if (!SessionData.setMaterialWallpaperSeed(materialTarget, seed))\n            return;\n        SettingsData.setMatugenSeedColor(\"\");\n    }", "    function selectSeed(seed) {\n        Quickshell.execDetached([\"skwd-wall-v2\"]);\n    }"),
-        ("    function pickSeed() {\n        const picker = PopoutService.colorPickerModal;\n        if (!picker)\n            return;\n        picker.selectedColor = materialEntry.seed;\n        picker.pickerTitle = I18n.tr(\"Seed color\", \"color picker title, the color the dynamic palette is built from\");\n        picker.onColorSelectedCallback = function (color) {\n            root.selectSeed(Theme.withAlpha(color, 1).toString());\n        };\n        picker.show();\n    }", "    function pickSeed() {\n        Quickshell.execDetached([\"skwd-wall-v2\"]);\n    }"),
-        ("onResetRequested: SessionData.setMaterialWallpaperPreset(root.materialTarget, Art.defaultPreset)", "onResetRequested: root.clearWallpaper()"),
         ("onSelected: preset => SessionData.setMaterialWallpaperPreset(root.materialTarget, preset)", "onSelected: preset => root.clearWallpaper()"),
-        ("onClicked: SessionData.setMonitorWallpaper(root.selectedScreen, \"\")", "onClicked: root.clearWallpaper()"),
     ],
   '';
 }

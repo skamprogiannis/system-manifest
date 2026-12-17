@@ -14,7 +14,6 @@
     desktopBravePackage
     desktopHyprlandPackage
     desktopMimeDefaultApplicationsFile
-    desktopNvidiaDriverVersion
     laptopDmsOutputsFile
     pkgs
     usbDmsPackage
@@ -42,22 +41,12 @@
       notificationIndex == null
       || (notificationIndex > 0 && builtins.elemAt ids (notificationIndex - 1) == "battery"))
     (ctx.homeConfig host).programs.dank-material-shell.settings.barConfigs;
-  minimumCompatibleNvidiaDriver = "610";
 in {
   desktop-runtime-config = assert pkgs.lib.assertMsg
   (usbGpuWidgets != [] && builtins.all (widget: widget.pciId or "" == "") usbGpuWidgets)
   "USB GPU widgets must auto-select host hardware instead of pinning a desktop GPU.";
   assert pkgs.lib.assertMsg (builtins.all batteryBeforeNotifications ["desktop" "usb" "laptop"])
   "The laptop battery widget must immediately precede notifications wherever that section is present.";
-  assert pkgs.lib.assertMsg
-  (pkgs.lib.versionOlder desktopNvidiaDriverVersion minimumCompatibleNvidiaDriver)
-  ''
-    GPU Screen Recorder compatibility pin review required: desktop NVIDIA
-    driver ${desktopNvidiaDriverVersion} is ${minimumCompatibleNvidiaDriver}
-    or newer. Retest the stock FFmpeg 9 backend with
-    `gpu-screen-recorder --info`, then remove the FFmpeg 8 compatibility
-    overrides and this guard. Keep the independent GTK tray icon path fix.
-  '';
     pkgs.runCommand "desktop-runtime-config-checks" {
       nativeBuildInputs = [
         pkgs.binutils
@@ -98,12 +87,6 @@ in {
         fi
       }
 
-      for dms_package in ${desktopDmsPackage} ${usbDmsPackage}; do
-        for component in SurfaceWidgetHost SurfaceWidgetFactory; do
-          assert_file_contains "$dms_package/share/quickshell/dms/Modules/SurfaceWidgets/$component.qml" '"battery": BatteryService.batteryAvailable,'
-        done
-      done
-
       assert_file_contains ${desktopHyprlandPackage}/bin/Hyprland '--config'
       assert_file_contains ${desktopHyprlandPackage}/bin/Hyprland 'hyprland.lua'
       assert_file_contains ${desktopHyprlandPackage}/bin/start-hyprland '/bin/start-hyprland --path'
@@ -111,7 +94,7 @@ in {
       assert_file_not_contains ${desktopBravePackage}/bin/brave '--test-type'
       assert_file_contains ${desktopBravePackage}/bin/brave '--user-data-dir=/home/stefan/.config/BraveSoftware/Brave-Browser'
       assert_file_contains ${desktopBraveExtensionsFile} 'bkkmolkhemgaeaeggcmfbghljjjoofoh'
-      assert_elf_needs ${desktopGpuScreenRecorderPackage}/bin/.wrapped/gpu-screen-recorder 'libavcodec.so.62'
+      assert_elf_needs ${desktopGpuScreenRecorderPackage}/bin/.wrapped/gpu-screen-recorder 'libavcodec.so.63'
       assert_file_contains ${desktopGpuScreenRecorderGtkPackage}/bin/gpu-screen-recorder-gtk '${desktopGpuScreenRecorderPackage}/bin'
       for state in idle recording paused; do
         recorder_icon="/share/icons/hicolor/32x32/status/com.dec05eba.gpu_screen_recorder.tray-$state.png"
@@ -150,27 +133,15 @@ in {
       wake_monitor="$TMPDIR/wake-monitor.qml"
       sed -n '/id: wakeMonitor/,/^    }/p' \
         ${desktopDmsPackage}/share/quickshell/dms/Services/IdleService.qml > "$wake_monitor"
-      if ! grep -Fxq '        enabled: root.enabled && root.monitorsOff' "$wake_monitor"; then
+      if ! grep -Fxq '        enabled: root.enabled && (root.monitorsOff || root.monitorPowerUnconfirmed)' "$wake_monitor"; then
         echo "Expected locked monitor wake for every monitor-off path, including automatic idle." >&2
         cat "$wake_monitor" >&2
         exit 1
       fi
       assert_file_contains "$wake_monitor" 'timeout: 1'
       assert_file_contains "$wake_monitor" 'respectInhibitors: false'
-      assert_file_contains "$wake_monitor" 'if (!isIdle && root.monitorsOff)'
+      assert_file_contains "$wake_monitor" 'if (!enabled || isIdle)'
       assert_file_contains "$wake_monitor" 'root.requestMonitorOn();'
-      for dms_package in ${desktopDmsPackage} ${usbDmsPackage}; do
-        niri_service="$dms_package/share/quickshell/dms/Services/NiriService.qml"
-        if ! grep -Fq 'readonly property string screenshotsDir: Paths.strip(StandardPaths.writableLocation(StandardPaths.PicturesLocation)) + "/screenshots"' "$niri_service"; then
-          echo "Expected lowercase screenshotsDir in $niri_service" >&2
-          grep -n 'screenshotsDir:' "$niri_service" >&2 || true
-          exit 1
-        fi
-        if grep -Fq '"/Screenshots"' "$niri_service"; then
-          echo "Unexpected uppercase Screenshots path in $niri_service" >&2
-          exit 1
-        fi
-      done
       assert_file_contains ${desktopAccountsServiceAvatarScript} '/var/lib/AccountsService/icons/stefan'
       assert_file_contains ${desktopAccountsServiceAvatarScript} '/var/lib/dms-greeter/users/stefan/profile.png'
       assert_file_contains ${desktopDmsOutputsFile} 'hl.monitor({ output = "desc:Samsung Electric Company S24E510C 0x3042524B", mode = "1920x1080@60.000", position = "0x0", scale = "1", vrr = 0 })'

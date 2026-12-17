@@ -111,5 +111,5 @@ assert.equal(following.screenName, "DP-1", "Changing widget settings must restor
 assert.equal(defaults.option("focusedWindow", null, "focusedWindowFollowFocus"), false);
 assert.equal(defaults.option("focusedWindow", {}, "focusedWindowFollowFocus"), false);
 assert.match(fn(qml, "syncPopoutState"), /root\.positionPopout\(popout\)/);
-assert.match(qml, /const currentScreen = root\.parentScreen;/);
+assert.match(qml, /PillTooltip \{[^}]*anchorItem: mouseArea/);
 console.log("Focused-app selection, visibility, normalization and monitor-change checks passed.");
