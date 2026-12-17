@@ -30,7 +30,7 @@
           "MS365_MCP_REDACT_PII=true"
           "npx"
           "-y"
-          "@softeria/ms-365-mcp-server@0.126.0"
+          "@softeria/ms-365-mcp-server@0.206.0"
           "--read-only"
           "--allowed-scopes"
           "User.Read Mail.Read"

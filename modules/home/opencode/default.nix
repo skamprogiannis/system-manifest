@@ -16,41 +16,6 @@
     })
   (removeAttrs agentMcpServers ["openaiDeveloperDocs"]);
 
-  # Google Workspace MCP (taylorwilsdon/google_workspace_mcp via uvx).
-  # Requires user to:
-  #   1. Create a Google Cloud project, enable the needed Workspace APIs, and
-  #      configure an OAuth Desktop client (client_secret.json).
-  #   2. Place client_secret.json at ~/.config/workspace-mcp/client_secret.json
-  #      (chmod 600).
-  #   3. On first OpenCode run, sign in via the browser OAuth flow.
-  # Runs read-only with core tool tier across Gmail, Drive, Calendar, Docs,
-  # Sheets, Slides, Tasks, Contacts.
-  googleWorkspaceServer = {
-    type = "local";
-    command = [
-      "${pkgs.uv}/bin/uvx"
-      "workspace-mcp@2.10.0"
-      "--transport"
-      "stdio"
-      "--tool-tier"
-      "core"
-      "--tools"
-      "gmail"
-      "drive"
-      "calendar"
-      "docs"
-      "sheets"
-      "slides"
-      "tasks"
-      "contacts"
-      "--read-only"
-    ];
-    environment = {
-      MCP_ENABLE_OAUTH21 = "true";
-      GOOGLE_CLIENT_SECRET_PATH = "~/.config/workspace-mcp/client_secret.json";
-    };
-  };
-
   # Microsoft 365 (Vera) through the pinned Softeteria server, read-only with a
   # narrowed tool list. It reuses the antigravity token and account state, so
   # one sign-in serves both clients. Like context7, npx revalidates the npm
@@ -60,7 +25,7 @@
     command = [
       "${pkgs.nodejs}/bin/npx"
       "-y"
-      "@softeria/ms-365-mcp-server@0.126.0"
+      "@softeria/ms-365-mcp-server@0.206.0"
       "--read-only"
       "--allowed-scopes"
       "User.Read Mail.Read"
@@ -86,7 +51,6 @@
       # registry on every start. Prefer the warm cache so a stalled network
       # cannot push startup past the MCP startup timeout.
       context7 = sharedServers.context7 // {environment.npm_config_prefer_offline = "true";};
-      "google-workspace" = googleWorkspaceServer;
       "ms365_vera" = ms365VeraServer;
     };
 in {

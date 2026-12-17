@@ -71,10 +71,7 @@
     hostHome = ctx.homeConfig host;
     openCode = hostHome.programs.opencode;
     servers = openCode.settings.mcp.servers;
-    sharedNames = ["context7" "etsy" "linear" "google-workspace" "ms365_vera"];
-    gw = servers."google-workspace" or {};
-    googleWorkspaceCommand = gw.command or [];
-    googleWorkspaceEnv = gw.environment or {};
+    sharedNames = ["context7" "etsy" "linear" "ms365_vera"];
     ms365 = servers.ms365_vera or {};
     ms365Command = ms365.command or [];
     ms365Env = ms365.environment or {};
@@ -86,26 +83,11 @@
     && servers.context7.type == "local"
     && ms365.type == "local"
     && builtins.elem "--read-only" ms365Command
-    && builtins.elem "@softeria/ms-365-mcp-server@0.126.0" ms365Command
+    && builtins.elem "@softeria/ms-365-mcp-server@0.206.0" ms365Command
     && ms365Env.MS365_MCP_REDACT_PII == "true"
     && servers.etsy == {type = "remote"; url = "https://mcp.api.etsycloud.com/mcp";}
     && servers.linear == {type = "remote"; url = "https://mcp.linear.app/mcp";}
-    && gw.type == "local"
-    && builtins.any (lib.hasSuffix "/uvx") googleWorkspaceCommand
-    && builtins.elem "--tool-tier" googleWorkspaceCommand
-    && builtins.elem "core" googleWorkspaceCommand
-    && builtins.elem "--tools" googleWorkspaceCommand
-    && builtins.elem "gmail" googleWorkspaceCommand
-    && builtins.elem "drive" googleWorkspaceCommand
-    && builtins.elem "calendar" googleWorkspaceCommand
-    && builtins.elem "docs" googleWorkspaceCommand
-    && builtins.elem "sheets" googleWorkspaceCommand
-    && builtins.elem "slides" googleWorkspaceCommand
-    && builtins.elem "tasks" googleWorkspaceCommand
-    && builtins.elem "contacts" googleWorkspaceCommand
-    && builtins.elem "--read-only" googleWorkspaceCommand
-    && googleWorkspaceEnv.MCP_ENABLE_OAUTH21 == "true"
-    && googleWorkspaceEnv.GOOGLE_CLIENT_SECRET_PATH == "~/.config/workspace-mcp/client_secret.json")
+    && !(servers ? "google-workspace"))
   ctx.registry.host;
   wallpaperToolsOnAllHosts = builtins.all (host: let
     system = ctx.self.nixosConfigurations.${host}.config;
