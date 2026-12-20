@@ -269,9 +269,12 @@
   '';
   # Dota 2 is an XWayland client, so it sees the XKB keysym for Caps Lock.
   # The declarative caps:escape_shifted_capslock option turns that into Escape
-  # everywhere. While the dota2 window is focused this service drops the caps
-  # option so the game receives a real Caps Lock key, and restores the
-  # declarative option on blur or exit.
+  # everywhere, and the cursor:hide_on_key_press / cursor:inactive_timeout
+  # settings hide the cursor on keypress and after 5s idle, which breaks
+  # cursor visibility while playing. While the dota2 window is focused this
+  # service drops the caps option so the game receives a real Caps Lock key
+  # and disables both cursor-hide settings (inactive_timeout = 0 = never),
+  # then restores all declarative values on blur or exit.
   hyprlandDotaCaps = pkgs.writeShellScript "hyprland-dota-caps" ''
     set -uo pipefail
 
@@ -294,12 +297,12 @@
     }
 
     apply_options() {
-      "''${hyprctl[@]}" --quiet eval "hl.config({ input = { kb_options = '$1' } })" >/dev/null 2>&1
+      "''${hyprctl[@]}" --quiet eval "hl.config({ input = { kb_options = '$1' }, cursor = { hide_on_key_press = $2, inactive_timeout = $3 } })" >/dev/null 2>&1
     }
 
     restore_normal() {
       if [ "$state" = "dota" ]; then
-        apply_options "$normal_options" && state="normal"
+        apply_options "$normal_options" true 5 && state="normal"
       fi
     }
 
@@ -314,9 +317,9 @@
       fi
       [ "$desired" = "$state" ] && return 0
       if [ "$desired" = "dota" ]; then
-        apply_options "$dota_options" && state="dota"
+        apply_options "$dota_options" false 0 && state="dota"
       else
-        apply_options "$normal_options" && state="normal"
+        apply_options "$normal_options" true 5 && state="normal"
       fi
     }
 
@@ -411,7 +414,7 @@ in {
 
     systemd.user.services.hyprland-dota-caps = {
       Unit = {
-        Description = "Give Dota 2 a real Caps Lock key while it is focused";
+        Description = "Give Dota 2 a real Caps Lock key and a persistent cursor while it is focused";
         After = ["hyprland-session.target"];
         PartOf = ["hyprland-session.target"];
       };
