@@ -40,12 +40,18 @@
       else {type = "stdio"; args = [];} // server)
     (removeAttrs agentMcpServers ["openaiDeveloperDocs"]);
   });
+  # Nixpkgs builds Claude Code from the upstream release manifest. Pinning the
+  # manifest here keeps the Nixpkgs recipe and wrapper while letting the CLI
+  # version move independently of the Nixpkgs input.
+  claudeCode = pkgs.claude-code.override {
+    manifest = lib.importJSON ./manifest.zst.json;
+  };
   skillHomeFiles = builtins.listToAttrs (map (skill: {
     name = ".claude/skills/${skill.name}";
     value.source = skill.package;
   }) agentSkills);
 in {
-  home.packages = [pkgs.claude-code];
+  home.packages = [claudeCode];
 
   home.file = skillHomeFiles // {
     ".claude/CLAUDE.md".source = ./instructions.md;

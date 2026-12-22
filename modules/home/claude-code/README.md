@@ -1,7 +1,19 @@
 # Claude Code workflow
 
-Claude Code is installed from pinned Nixpkgs on the desktop, laptop and USB
-hosts. Start with `claude` and authenticate using your Claude account.
+Claude Code is installed on the desktop, laptop and USB hosts. Start with
+`claude` and authenticate using your Claude account.
+
+The package uses the Nixpkgs recipe with the release manifest pinned in
+`manifest.zst.json`, so the CLI version does not wait for a Nixpkgs update. The
+built-in updater is disabled. To upgrade, replace the manifest with the one
+upstream publishes for the release, then rebuild:
+
+```bash
+base=https://downloads.claude.ai/claude-code-releases
+curl -fsSL "$base/$(curl -fsSL "$base/latest")/manifest.zst.json" \
+  -o modules/home/claude-code/manifest.zst.json
+nix build .#checks.x86_64-linux.claude-code
+```
 
 - Global instructions: `~/.claude/CLAUDE.md`.
 - Skills: `~/.claude/skills` links the same declarative skill packages used by
