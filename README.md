@@ -2,6 +2,8 @@
 
 Personal, flake-based NixOS configuration with Home Manager, Hyprland, Dank Material Shell (DMS), and a portable USB installation.
 
+One flake builds three machines from shared modules. `nix flake check` builds every host and runs the regression checks registered in `checks/registry.nix`, including ShellCheck on generated scripts. Each deployment is a committed revision that NixOS can roll back to.
+
 NixOS owns bootstrap tools, system services, hardware integration, and greeter assets. Home Manager owns personal applications and tools; application packages and service environments supply their private runtime dependencies, including media codecs.
 
 ## Hosts
