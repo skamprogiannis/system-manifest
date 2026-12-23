@@ -36,8 +36,8 @@ in {
         UMask = "0077";
         MemoryHigh = "700M";
         MemoryMax = "1G";
-        CPUWeight = 15;
-        Nice = 5;
+        # Transcription runs for seconds while the user waits, so it keeps the
+        # default CPU weight instead of yielding to background load.
         KillMode = "control-group";
         TimeoutStartSec = 8;
         TimeoutStopSec = 8;

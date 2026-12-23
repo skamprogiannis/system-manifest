@@ -10,6 +10,22 @@ import time
 import wave
 
 MAXIMUM_SECONDS = 30
+# Speech gate: at least 0.3 s of 100 ms frames above roughly -50 dBFS RMS, so a
+# short phrase inside a longer, mostly silent hold is still transcribed.
+FRAME_SAMPLES = 1600
+FRAME_MEAN_SQUARE = 10000
+SPEECH_FRAMES = 3
+
+
+def contains_speech(samples):
+    loud = 0
+    for offset in range(0, len(samples), FRAME_SAMPLES):
+        frame = samples[offset:offset + FRAME_SAMPLES]
+        if sum(x * x for x in frame) / len(frame) >= FRAME_MEAN_SQUARE:
+            loud += 1
+            if loud >= SPEECH_FRAMES:
+                return True
+    return False
 
 
 class DictationEngine:
@@ -71,10 +87,10 @@ class DictationEngine:
                 raw = wav.readframes(wav.getnframes())
                 duration = wav.getnframes() / wav.getframerate()
             samples = array.array('h', raw)
-            if duration < 0.25 or not samples or sum(x*x for x in samples)/len(samples) < 10000:
+            if duration < 0.25 or not contains_speech(samples):
                 return ''
             output = Path(recording.name) / 'transcript'
-            subprocess.run([os.environ['WHISPER_BIN'], '-m', os.environ['WHISPER_MODEL'], '-f', str(path), '-l', 'en', '-t', '2', '-nt', '-otxt', '-of', str(output)], check=True, timeout=35, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            subprocess.run([os.environ['WHISPER_BIN'], '-m', os.environ['WHISPER_MODEL'], '-f', str(path), '-l', 'en', '-t', os.environ['WHISPER_THREADS'], '-sns', '-nt', '-otxt', '-of', str(output)], check=True, timeout=35, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             text = output.with_suffix('.txt').read_text().strip()
             if text.lower() in ('[blank_audio]', '[silence]', '(silence)', '[music]'):
                 return ''

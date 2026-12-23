@@ -7,7 +7,7 @@ in {
     } ''
       export PYTHONDONTWRITEBYTECODE=1
       mkdir source
-      for file in client.py engine.py service.py test_client.py test_service.py; do
+      for file in client.py engine.py service.py test_client.py test_engine.py test_service.py; do
         cp ${../modules/home/desktop-dictation}/"$file" source/
       done
       python3 -m unittest discover -s source -p 'test_*.py' -v

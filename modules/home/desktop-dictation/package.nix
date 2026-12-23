@@ -20,14 +20,19 @@
     rocmSupport = false;
     vulkanSupport = false;
   };
+  # One thread per physical core of the desktop's 4-core CPU: base.en takes
+  # about 1.7 s for 11 s of speech, against 2.5 s with two threads; using
+  # hyperthreads as well is several times slower.
+  threads = "4";
   engineEnvironment = {
     WHISPER_BIN = "${whisper}/bin/whisper-cli";
     WHISPER_MODEL = toString model;
+    WHISPER_THREADS = threads;
     PW_RECORD_BIN = "${pipewire}/bin/pw-record";
     CUDA_VISIBLE_DEVICES = "";
-    OMP_NUM_THREADS = "2";
-    OPENBLAS_NUM_THREADS = "2";
-    MKL_NUM_THREADS = "2";
+    OMP_NUM_THREADS = threads;
+    OPENBLAS_NUM_THREADS = threads;
+    MKL_NUM_THREADS = threads;
     PYTHONDONTWRITEBYTECODE = "1";
     PYTHONUNBUFFERED = "1";
   };
