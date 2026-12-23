@@ -34,6 +34,38 @@ class ClientTests(unittest.TestCase):
         self.assertEqual(calls[0][1]['input'], b'private local text')
         self.assertNotIn('stdin', calls[0][1])
 
+    def test_press_during_unfinished_recording_finishes_it(self):
+        with TemporaryDirectory() as directory:
+            runtime = Path(directory)
+            stopped = []
+            original_runtime, original_stop = client.runtime_dir, client.stop
+            original_systemctl = client.run_systemctl
+            try:
+                client.runtime_dir = lambda: runtime
+                client.state_path().write_text('7\n')
+                client.stop = lambda: stopped.append(True) or 0
+                client.run_systemctl = lambda *_args: self.fail('service must not be restarted')
+                self.assertEqual(client.start(), 0)
+            finally:
+                client.runtime_dir, client.stop = original_runtime, original_stop
+                client.run_systemctl = original_systemctl
+        self.assertEqual(stopped, [True])
+
+    def test_commands_hold_a_lock_outside_the_service_directory(self):
+        with TemporaryDirectory() as directory:
+            original_runtime = client.user_runtime_dir
+            try:
+                client.user_runtime_dir = lambda: Path(directory)
+                with client.exclusive():
+                    descriptor = client.os.open(Path(directory) / 'desktop-dictation.lock', client.os.O_RDWR)
+                    try:
+                        with self.assertRaises(BlockingIOError):
+                            client.fcntl.flock(descriptor, client.fcntl.LOCK_EX | client.fcntl.LOCK_NB)
+                    finally:
+                        client.os.close(descriptor)
+            finally:
+                client.user_runtime_dir = original_runtime
+
 
 if __name__ == '__main__':
     unittest.main()
